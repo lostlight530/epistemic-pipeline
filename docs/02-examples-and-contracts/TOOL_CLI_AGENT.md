@@ -1,5 +1,11 @@
 # Epistemic runtime Tool / CLI / Agent console
 
+## Dependency failure contract / 依赖不可用
+
+Lazy-import failures return `status=error`, `result=null`, and `error.code=DEPENDENCY_UNAVAILABLE` from `execute_tool_call`. No graph execution, claim acceptance, provider call or package installation is inferred. Resolve the runtime environment separately from claim/evidence validation.
+
+缺失依赖属于执行环境失败，不是 claim 被反驳或已验证，也不触发自动安装
+
 ## 中文技术对应 / Chinese subject counterpart
 
 **具体责任 / Owning subject:** 本地工具和 CLI 的 allowlist、参数校验与执行回执是不同状态，示范接口不是外部 Agent 服务
