@@ -167,6 +167,8 @@ def execute_tool_call(name: str, arguments: dict | str) -> dict:
     try:
         envelope["result"] = _dispatch(name, checked)
         envelope["status"] = "ok"
+    except ImportError as exc:
+        envelope["error"] = {"code": "DEPENDENCY_UNAVAILABLE", "message": str(exc)}
     except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
         envelope["error"] = {"code": "EXECUTION_FAILED", "message": str(exc)}
     except Exception as exc:
