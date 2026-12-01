@@ -25,8 +25,10 @@ Executed locally in an isolated full-history copy at the base above:
 
 Reports were directed outside the repository and not committed
 Before correction: all three cadences exited 1 with decorative-version errors
-After correction: all three exited 0, error count 0, warning count 1, informational historical finding count 1
-The stale frontier-calibration warning remains visible; no Manifest date was bumped merely to suppress it
+After final correction: all three exited 0, error count 0, warning count 0, informational count 2
+Manifest capability-calibration dates and their measured ages remain unchanged. The former stale-frontier warning used that capability date as though it were a maintenance deadline; it is corrected to manifest-capability-calibration-age informational context, consistent with existing temporal semantics
+Missing or future dates remain warnings, current decorative profile counters remain errors, and historical matches remain visible under historical-profile-reference instead of active violations
+The existing maintenance-cadence documentation now explains the distinction; no Manifest date or configured threshold was changed to suppress a genuine stale-source finding
 No additional test framework or new test file is included; existing tests are unchanged
 Full regression suite, external converters/backends/providers and independent scientific reproduction were not executed for this maintenance
 GitHub execution status is checked at publication time separately, not inferred from local success

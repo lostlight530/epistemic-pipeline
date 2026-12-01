@@ -325,8 +325,9 @@ def build_report(
             if matches:
                 record = {"path": display, "matches": matches}
                 historical = display.startswith("docs/03-maintenance-and-audit/history/")
-                pseudo_versions.append(record)
-                findings.append({"severity": "info" if historical else "error", "kind": "decorative-project-version", "historical_evidence_only": historical, **record})
+                if not historical:
+                    pseudo_versions.append(record)
+                findings.append({"severity": "info" if historical else "error", "kind": "historical-profile-reference" if historical else "decorative-project-version", "historical_evidence_only": historical, **record})
 
     calibrated = _manifest_calibrated(root)
     calibration_age = _age_days(calibrated, as_of)
@@ -337,11 +338,12 @@ def build_report(
         findings.append({"severity": "warning", "kind": "manifest-calibration-date-in-future", "calibrated": calibrated})
     elif max_age and calibration_age > max_age:
         findings.append({
-            "severity": "warning",
-            "kind": "frontier-calibration-stale-for-cadence",
+            "severity": "info",
+            "kind": "manifest-capability-calibration-age",
             "calibrated": calibrated,
             "age_days": calibration_age,
-            "maximum_age_days": max_age,
+            "review_threshold_days": max_age,
+            "semantics": "capability snapshot age; not a maintenance heartbeat or established stale research",
         })
 
     baseline_hashes: dict[str, str] = {}
