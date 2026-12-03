@@ -164,3 +164,17 @@ No runtime, Actions, scheduler, dependency, permission, frontend, formal scienti
 Rollback: normal revert of this new review, preserving original Native/Independent history.
 After merge, verify final original head/additions/merge and retained blob on current main.
 Next daily cycle starts with fresh remote facts rather than yesterday's local working-tree assumptions.
+
+## Three-day reconciliation — corrected on 2026-12-03
+
+This is a later documentary alignment, not another Native execution, original A1/A2 delivery or periodic settlement. Original final-merged PR additions are counted separately; no correction lines backfill an earlier numerical gate.
+
+| Logical date | Original Independent A1 / final additions | Original Independent A2 / final additions | Legal review windows |
+| --- | --- | --- | --- |
+| Dec01 | [#299](https://github.com/lostlight530/epistemic-pipeline/pull/299) / 161 | [#300](https://github.com/lostlight530/epistemic-pipeline/pull/300) / 177 | A1: empty December window, authorized Nov30 exception kept separate; A2: Dec01 |
+| Dec02 | [#301](https://github.com/lostlight530/epistemic-pipeline/pull/301) / 146 | [#302](https://github.com/lostlight530/epistemic-pipeline/pull/302) / 176 | A1: Dec01; A2: Dec01–02 AS_OF |
+| Dec03 | [#303](https://github.com/lostlight530/epistemic-pipeline/pull/303) / 147 | [#304](https://github.com/lostlight530/epistemic-pipeline/pull/304) / 166 | A1: Dec01–02; A2: Dec01–03 AS_OF |
+
+The Dec01 historical-label correction preserves the literal old release identity. Dec03 configured scans reported error0/warning0/info2; the historical-tag and calibration messages remain information, not new failures or scientific validation. Q4/source-cut limits remain open.
+
+A merged original PR is delivery evidence only. Historical candidate wording, source dates, failed attempts, unknowns and same-producer limitations remain time-scoped; Dec04 onward and closed-week/month acceptance are not supplied by this correction.
