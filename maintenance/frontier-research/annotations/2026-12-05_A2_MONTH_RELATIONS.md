@@ -160,24 +160,3 @@ No rewrite of sealed archive, source history, Jules PR, dependencies, Actions, p
 A2 acceptance and current main retention must be rechecked after its own last write and merge.
 Risk: documentary interpretation remains bounded by named objects and source populations.
 Rollback: normally revert this exact focused delivery; do not force-push or rewrite historical commits.
-
-## Same-day cloud refinement — evidence coverage versus receipt semantics
-
-Supplement producer: ChatGPT cloud reviewer; original A2, date window and original PR #310 acceptance remain unchanged. This is a source-bound refinement of the existing annotation, not another Stage or audit.
-
-Pinned source inspection at main fda3fe726f0ec56e37edbb635cd9d045db20f05d:
-- [core/maintenance_cadence.py](https://github.com/lostlight530/epistemic-pipeline/blob/fda3fe726f0ec56e37edbb635cd9d045db20f05d/core/maintenance_cadence.py), blob da81e5aae61fad37ee96ae1d37b283ba3b529371: CLI failure depends on error count; historical profile references are classified separately from active decorative version errors. A caller-supplied as-of is not independent clock evidence.
-- [maintenance/cadence.yaml](https://github.com/lostlight530/epistemic-pipeline/blob/fda3fe726f0ec56e37edbb635cd9d045db20f05d/maintenance/cadence.yaml), blob 2e4fb54e2191ca38e5688b353aef13a2c336a6c9: configured historical August stage and explicit separation of reconciliation date and runtime observation date.
-- [Assertion Basis & Claim Audit Coverage](https://github.com/lostlight530/epistemic-pipeline/blob/fda3fe726f0ec56e37edbb635cd9d045db20f05d/docs/02-examples-and-contracts/ASSERTION_BASIS_AND_AUDIT_COVERAGE.md), blob db064336f45732440977c9c116a68af22fb544db: recorded, checked, supported and transferred claims have distinct semantics; field occupancy is not epistemic strength.
-
-| Evidence dimension | Dec05 disposition |
-| --- | --- |
-| Original cadence command | Producer-reported exit0, error0, warning0, info2 |
-| Historical profile reference | Retain provenance, not an active-profile failure |
-| Current claim support | Not implied by cadence scan |
-| Trace/checkpoint continuity and authoritative effect | NOT_ESTABLISHED by this receipt |
-| Stage L external integration | NOT_EXECUTED by cloud supplement |
-
-Counterexample for Stage L: a structurally complete envelope can carry a claim with an old or mismatched effect receipt; successful transfer need not mean the receiver accepts the claim or that a new effect is authorized. Future test should bind claim, evidence revision, checkpoint and operation identity, then vary the claim/request while holding receipt ID constant. Preserve missing, conflict and unsupported states instead of filling fields to increase coverage.
-
-This supplements the month relation with actual source predicates, not a new runtime result. No code repair, source-registry promotion, new Stage result, full claim audit or independent external execution is asserted.
