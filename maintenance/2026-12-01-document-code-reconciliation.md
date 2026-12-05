@@ -43,3 +43,34 @@ No Native Stage credit, A1/A2 audit credit, new research conclusion or experimen
 No Actions, scheduling, dependencies, lockfiles, formal research data, historical documents or accepted experiment results changed
 Real release links stay unchanged
 Rollback is a normal revert of this bounded code/report commit, with historical evidence retained
+
+## Dec05 follow-up — five-day maintenance evidence and targeted lexical control
+
+ChatGPT cloud reviewer, 2026-12-05; continuation of original maintenance [#298](https://github.com/lostlight530/epistemic-pipeline/pull/298), not a rewrite of its Dec01 execution. Prior cloud #305/#308 documented month relations and bounded acceptance; no new audit is created here.
+
+| Logical date | Retained evidence and interpretation |
+| --- | --- |
+| Dec01 | Original report above: configured daily/weekly/monthly exit1 before correction, exit0 after; error0/warning0/info2. |
+| Dec02 | [#302](https://github.com/lostlight530/epistemic-pipeline/pull/302) preview reports three scans exit0; independent raw receipt UNKNOWN. |
+| Dec03 | [#304](https://github.com/lostlight530/epistemic-pipeline/pull/304) records configured daily/weekly/monthly scans exit0, error0/warning0/info2. |
+| Dec04 | [#307](https://github.com/lostlight530/epistemic-pipeline/pull/307) retains Dec01 repair and Stage L sources, no new Stage output; no additional scanner execution inferred from file custody. |
+| Dec05 | [#310](https://github.com/lostlight530/epistemic-pipeline/pull/310) reports daily --as-of 2026-12-05 exit0, stderr empty, error0/warning0/info2. |
+
+Current pinned [scanner](https://github.com/lostlight530/epistemic-pipeline/blob/fda3fe726f0ec56e37edbb635cd9d045db20f05d/core/maintenance_cadence.py) blob da81e5aae61fad37ee96ae1d37b283ba3b529371, [cadence configuration](https://github.com/lostlight530/epistemic-pipeline/blob/fda3fe726f0ec56e37edbb635cd9d045db20f05d/maintenance/cadence.yaml) blob 2e4fb54e2191ca38e5688b353aef13a2c336a6c9. The CLI exits 1 for error findings, not for every warning/info. Historical profile classification depends on the preserved history path; a caller-supplied as-of date is not an independent clock. Manifest calibration age is informational, not a daily heartbeat or fresh capability measurement. The configured August stage calendar is not Q4 Stage L closure.
+
+Actual separate lexical control at 2026-12-05T06:29:53.433810Z, Python 3.13.5: transcribed the current shared expression r"(?<![\\w./:-])" + re.escape(prefix) + r"[A-Za-z0-9._/-]+(?:@\\d+|/v\\d+)\\b", using prefix epistemic-pipeline/. This executes only Python regex search, not the repository scanner or path classification.
+
+| Constructed input | Observed match |
+| --- | --- |
+| epistemic-pipeline/fixture@1 | true |
+| epistemic-pipeline/fixture/v2 | true |
+| https://github.com/lostlight530/epistemic-pipeline/releases/tag/2026-08-31 | false |
+| x-epistemic-pipeline/fixture@1 | false |
+| epistemic-pipeline/fixture | false |
+| backtick-quoted epistemic-pipeline/fixture@1 | true |
+
+Six assertions passed, process exit0. These are authored lexical examples, not exhaustive parser/path-containment verification. Shared expression across three repositories is one family of controls, not three independent scientific reproductions.
+
+Evidence-envelope boundary: the historical evidence-envelope@1/prov@2 reference is retained as information, not an active decorative-profile defect. A structurally complete envelope can still carry a claim with an old or mismatched effect receipt. Proposed negative control: fix receipt ID while varying claim/request digest and evidence revision; distinguish claim indexing, evidence support, transfer acceptance, checkpoint identity and current authorization. Preserve unsupported, conflict and missing fields rather than increasing field occupancy. No calibrated confidence, provider execution, durable effect or scientific acceptance follows from the cadence scan. Owning [assertion-basis contract](https://github.com/lostlight530/epistemic-pipeline/blob/fda3fe726f0ec56e37edbb635cd9d045db20f05d/docs/02-examples-and-contracts/ASSERTION_BASIS_AND_AUDIT_COVERAGE.md) blob db064336f45732440977c9c116a68af22fb544db.
+
+Current disposition: original repair retained; no new confirmed code defect from this targeted control. Full scanner, Stage experiments, external toolchains and scientific verification NOT_EXECUTED in the cloud follow-up. No Manifest bump, new Stage, periodic acceptance or new A1/A2 credit. Preserve original failures, dates and original PR statistics.
