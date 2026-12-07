@@ -62,11 +62,15 @@ def build_run_provenance(
     run_result: dict,
     trace_path: Optional[str] = None,
     checkpoint_path: Optional[str] = None,
+    *,
+    graph_file_sha256: Optional[str] = None,
 ) -> dict:
-    """Build a payload-minimising PROV-aligned lineage record for one run."""
+    """Build lineage using the caller's captured graph digest when provided."""
     run_id = str(run_result.get("run_id") or "unknown")
     graph_structural_hash = canonical_sha256(graph_data)
-    graph_file_hash = file_sha256(graph_path)
+    graph_file_hash = (
+        graph_file_sha256 if graph_file_sha256 is not None else file_sha256(graph_path)
+    )
     graph_entity = f"entity:graph:{graph_structural_hash.split(':', 1)[1][:16]}"
     run_activity = f"activity:run:{run_id}"
 

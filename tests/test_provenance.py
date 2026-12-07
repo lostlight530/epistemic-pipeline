@@ -7,12 +7,16 @@ policy and do not establish scientific validity or independent reproduction.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+import yaml
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -25,6 +29,7 @@ from core.provenance import (
     PROFILE as PROV_PROFILE,
     PROV_NAMESPACE,
     build_run_provenance,
+    canonical_sha256,
     write_provenance,
 )
 from core.run_bundle import run_bundle
@@ -170,6 +175,51 @@ class TestEvidenceEnvelope(unittest.TestCase):
 
 
 class TestRunBundle(unittest.TestCase):
+    def test_bundle_executes_and_attests_one_graph_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            graph_path = root / "graph.yaml"
+            original_bytes = Path("graphs/linear.yaml").read_bytes()
+            original_graph = yaml.safe_load(original_bytes)
+            graph_path.write_bytes(original_bytes)
+            digest = "sha256:" + hashlib.sha256(original_bytes).hexdigest()
+            changed_graph = dict(original_graph, id="later-editor-save")
+            replacement = yaml.safe_dump(changed_graph).encode("utf-8")
+            original_load = yaml.safe_load
+
+            def load_then_save(stream):
+                data = original_load(stream)
+                graph_path.write_bytes(replacement)
+                return data
+
+            with patch("core.run_bundle.yaml.safe_load", side_effect=load_then_save):
+                result = run_bundle(
+                    str(graph_path),
+                    trace_dir=str(root / "traces"),
+                    checkpoint_dir=str(root / "checkpoints"),
+                    provenance_dir=str(root / "provenance"),
+                    claim_audit_dir=str(root / "claim-audits"),
+                    evidence_dir=str(root / "evidence"),
+                )
+
+            provenance = json.loads(Path(result["provenance_path"]).read_text())
+            envelope = json.loads(Path(result["evidence_envelope_path"]).read_text())
+            graph_entity = next(
+                row for row in provenance["entities"].values()
+                if row["kind"] == "dependency-graph"
+            )
+            self.assertEqual(graph_path.read_bytes(), replacement)
+            self.assertEqual(result["status"], "success")
+            self.assertEqual(result["graph_id"], original_graph["id"])
+            self.assertEqual(set(result["results"]), {row["id"] for row in original_graph["nodes"]})
+            structural_digest = canonical_sha256(original_graph)
+            self.assertEqual(result["graph_sha256"], structural_digest)
+            self.assertEqual(graph_entity["canonical_sha256"], structural_digest)
+            self.assertEqual(envelope["graph"]["canonical_sha256"], structural_digest)
+            self.assertEqual(result["graph_file_sha256"], digest)
+            self.assertEqual(graph_entity["file_sha256"], digest)
+            self.assertEqual(envelope["graph"]["file_sha256"], digest)
+
     def test_linear_mock_run_emits_provenance_and_evidence_sidecars(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

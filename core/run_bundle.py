@@ -19,6 +19,7 @@ credibility, probability calibration, or independent reproduction.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import uuid
@@ -36,7 +37,6 @@ from core.evidence_envelope import build_evidence_envelope, write_evidence_envel
 from core.provenance import (
     build_run_provenance,
     canonical_sha256,
-    file_sha256,
     write_provenance,
 )
 from core.run_tracer import RunTracer
@@ -44,15 +44,15 @@ from core.run_tracer import RunTracer
 HUMAN_REVIEW_VALUES = ("reviewed", "partial", "not_reviewed", "not_declared")
 
 
-def _load_graph(path: str) -> dict:
+def _load_graph_snapshot(path: str) -> tuple[dict, str]:
     graph_path = Path(path)
     if not graph_path.is_file():
         raise FileNotFoundError(path)
-    with graph_path.open("r", encoding="utf-8") as handle:
-        data = yaml.safe_load(handle)
+    raw = graph_path.read_bytes()
+    data = yaml.safe_load(raw.decode("utf-8"))
     if not isinstance(data, dict):
         raise ValueError("graph YAML must contain a mapping")
-    return data
+    return data, "sha256:" + hashlib.sha256(raw).hexdigest()
 
 
 def _string_list(value: Any) -> list[str]:
@@ -199,9 +199,8 @@ def run_bundle(
     artifact_refs = [str(value) for value in (upstream_artifact_refs or [])]
     evidence_refs = [str(value) for value in (upstream_evidence_refs or [])]
 
-    graph_data = _load_graph(graph_path)
+    graph_data, graph_file_sha256 = _load_graph_snapshot(graph_path)
     graph_canonical_sha256 = canonical_sha256(graph_data)
-    graph_file_sha256 = file_sha256(graph_path)
     engine: Optional[StateMachineEngine] = None
 
     try:
@@ -209,6 +208,7 @@ def run_bundle(
             graph_path,
             trace_dir=trace_dir,
             checkpoint_dir=checkpoint_dir,
+            graph_data=graph_data,
         )
         result = engine.run(resume_from=resume_from)
     except Exception as exc:
@@ -247,6 +247,7 @@ def run_bundle(
         result,
         trace_path=trace_ref,
         checkpoint_path=checkpoint_ref,
+        graph_file_sha256=graph_file_sha256,
     )
     provenance["integrity"] = {
         "trace_chain_internal_valid": trace_chain_valid,
