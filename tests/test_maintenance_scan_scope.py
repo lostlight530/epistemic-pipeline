@@ -3,12 +3,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -16,6 +18,23 @@ from core.maintenance_cadence import PROFILE, build_report
 
 
 class TestMaintenanceScanScope(unittest.TestCase):
+    def test_configuration_receipt_hashes_the_single_parsed_byte_snapshot(self):
+        root = Path(__file__).resolve().parents[1]
+        config_path = root / "maintenance" / "cadence.yaml"
+        raw = (
+            b'{\r\n  "cadences": {"daily": {"purpose": "exact byte fixture"}}\r\n}\r\n'
+        )
+        with patch.object(Path, "read_bytes", autospec=True, return_value=raw) as read:
+            report = build_report(
+                root=root, config_path=config_path, cadence="daily", as_of=date(2026, 12, 7)
+            )
+        read.assert_called_once_with(config_path.resolve())
+        self.assertEqual(report["purpose"], "exact byte fixture")
+        self.assertEqual(report["configuration"], "maintenance/cadence.yaml")
+        self.assertEqual(
+            report["configuration_file_sha256"], "sha256:" + hashlib.sha256(raw).hexdigest()
+        )
+
     def _setup(self, home: Path) -> tuple[Path, Path, str]:
         root = home / "repo"
         (root / "maintenance").mkdir(parents=True)
