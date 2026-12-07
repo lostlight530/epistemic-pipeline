@@ -24,6 +24,14 @@
 
 **Status / 本轮状态:** This addition specifies a review protocol, not a newly executed end-to-end pipeline or external effect recovery test / 新增的联合跨仓回放、生产商调用和非幂等副作用试验均为 `NOT_EXECUTED`
 
+## 图输入身份 / Graph input identity
+
+- `run_bundle` reads the graph bytes once, parses the captured UTF-8 YAML, and passes that same mapping to the engine. The output, lineage record and evidence envelope report a raw SHA-256 from the captured bytes and a separate canonical graph SHA-256 from the parsed mapping. The path is a locator, not a promise that its present content still matches the run
+- `run_bundle` 只读取一次图文件字节，对捕获的 UTF-8 YAML 解析后将同一映射交给引擎。运行结果、来源记录和证据封套分别记录捕获字节的原始 SHA-256 与解析后图结构的规范化 SHA-256。路径是定位符，不保证当前位置的内容仍与本次运行一致
+- The regression replaces the local graph after its first parse; the run and all three receipt surfaces must still identify the original snapshot. This does not guarantee an atomic read during a concurrent in-place write, persist the graph bytes for replay, or establish scientific validity
+- 回归测试在首次解析后用另一份图替换临时文件，运行及三处回执仍须指向原始快照；这不保证并发原地写入期间的读取原子性，不保存原始图供重放，也不证明科学有效性
+- Design references / 设计参考：[W3C PROV-DM — Usage](https://www.w3.org/TR/prov-dm/#term-Usage) and [SLSA Build Provenance — BuildDefinition](https://slsa.dev/spec/v1.2/build-provenance#builddefinition). These are references for identifying actual inputs, not a claim of PROV serialization conformance or SLSA attestation
+
 ## Failure-injection matrix
 
 | Case | Executed local mechanism | What it does **not** establish |

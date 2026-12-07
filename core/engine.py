@@ -61,9 +61,17 @@ class StateMachineEngine:
         checkpoint_dir: Optional[str] = "checkpoints",
         calibration_temperature: Optional[float] = None,
         use_runtime_policy: Optional[bool] = None,
+        *,
+        graph_data: Optional[dict] = None,
     ):
         self.graph_path = str(graph_path)
-        self.graph_data = self._load_graph(graph_path)
+        # The evidence wrapper supplies the mapping parsed from its hashed bytes
+        # so execution does not reopen a path which may now hold different data
+        self.graph_data = (
+            self._load_graph(graph_path)
+            if graph_data is None
+            else self._validate_graph(graph_path, graph_data)
+        )
         self.graph_sha256 = canonical_sha256(self.graph_data)
         self.nodes = {node["id"]: node for node in self.graph_data["nodes"]}
         self.dep_graph = DependencyGraph(self.graph_data["nodes"])
@@ -84,10 +92,13 @@ class StateMachineEngine:
         self.calibration_temperature = calibration_temperature
         self.last_run_id: Optional[str] = None
 
-    @staticmethod
-    def _load_graph(path: str) -> dict:
+    @classmethod
+    def _load_graph(cls, path: str) -> dict:
         with open(path, "r", encoding="utf-8") as handle:
-            data = yaml.safe_load(handle)
+            return cls._validate_graph(path, yaml.safe_load(handle))
+
+    @staticmethod
+    def _validate_graph(path: str, data: object) -> dict:
         if not isinstance(data, dict) or "nodes" not in data:
             graph_type = data.get("type", "unknown") if isinstance(data, dict) else "unknown"
             raise ValueError(
