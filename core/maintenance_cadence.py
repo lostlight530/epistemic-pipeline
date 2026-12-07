@@ -35,11 +35,13 @@ def _sha256(path: Path) -> str:
     return "sha256:" + digest.hexdigest()
 
 
-def _load_config(path: Path) -> dict:
-    data = json.loads(path.read_text(encoding="utf-8"))
+def _load_config(path: Path) -> tuple[dict, str]:
+    """Decode the configuration and bind the report to the same raw bytes."""
+    content = path.read_bytes()
+    data = json.loads(content.decode("utf-8"))
     if not isinstance(data, dict):
         raise ValueError("maintenance cadence configuration must be an object")
-    return data
+    return data, "sha256:" + hashlib.sha256(content).hexdigest()
 
 
 def _repo_relative(root: Path, path: Path) -> Optional[str]:
@@ -243,7 +245,7 @@ def build_report(
 ) -> dict:
     root = root.resolve()
     config_path = config_path.resolve()
-    config = _load_config(config_path)
+    config, config_digest = _load_config(config_path)
     cadences = config.get("cadences") or {}
     if cadence not in cadences:
         raise ValueError(f"unsupported cadence {cadence!r}; choose from {sorted(cadences)}")
@@ -376,7 +378,7 @@ def build_report(
         "purpose": cadence_config.get("purpose"),
         "configuration": config_ref,
         "configuration_scope": config_scope,
-        "configuration_file_sha256": _sha256(config_path),
+        "configuration_file_sha256": config_digest,
         "period_status": {
             "calendar_month": _calendar_month_status(as_of),
             "stage": _stage_status(config, as_of),

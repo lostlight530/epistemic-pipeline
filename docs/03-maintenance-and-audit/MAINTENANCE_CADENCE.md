@@ -48,6 +48,8 @@ unsafe or unrecoverable evidence/access -> BLOCKED
 
 `NO_CHANGE_REQUIRED` follows real inspection. Do not create an activity-only branch or PR. **Write never probes.**
 
+The configuration SHA-256 identifies the exact raw UTF-8 bytes parsed for that report. It is not a hash of normalized JSON, and it is not reread from the configuration path after the scan. Baseline hashes for other inspected files remain separate file observations
+
 ## Temporal `as_of` semantics
 
 The scanner reports age of the Manifest capability-calibration snapshot as informational context, not proof of stale maintenance or stale research. The configured `calibration_max_age_days` is an advisory review threshold for that age, not a deadline requiring the capability date to advance. Missing or future calibration dates remain warnings. A current internal profile counter remains an error; profile text in the preserved history subtree is separately reported as a historical reference, not an active-profile violation.
