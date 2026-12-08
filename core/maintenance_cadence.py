@@ -324,6 +324,23 @@ def build_report(
                 continue
             text = path.read_text(encoding="utf-8", errors="replace")
             matches = sorted(set(pattern.findall(text)))
+            # Only named lexical fixtures in dated reconciliation evidence are informational.
+            # This does not exempt active source, other counters, or unmarked prose.
+            if (
+                re.fullmatch(r"maintenance/\d{4}-\d{2}-\d{2}-document-code-reconciliation\.md", display)
+                and "Actual separate lexical control" in text
+                and "| Constructed input | Observed match |" in text
+            ):
+                controls = [value for value in matches if value in {prefix + "fixture@1", prefix + "fixture/v2"}]
+                if controls:
+                    findings.append({
+                        "severity": "info",
+                        "kind": "negative-control-profile-reference",
+                        "negative_control_evidence_only": True,
+                        "path": display,
+                        "matches": controls,
+                    })
+                    matches = [value for value in matches if value not in controls]
             if matches:
                 record = {"path": display, "matches": matches}
                 historical = display.startswith("docs/03-maintenance-and-audit/history/")
