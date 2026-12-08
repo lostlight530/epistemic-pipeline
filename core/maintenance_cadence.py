@@ -323,24 +323,37 @@ def build_report(
                 })
                 continue
             text = path.read_text(encoding="utf-8", errors="replace")
+            controls: set[str] = set()
+            if re.fullmatch(r"maintenance/\d{4}-\d{2}-\d{2}-document-code-reconciliation\.md", display):
+                lines = text.splitlines(keepends=True)
+                for i, line in enumerate(lines):
+                    if line.rstrip() != "| Constructed input | Observed match |":
+                        continue
+                    if i + 1 >= len(lines) or lines[i + 1].rstrip() != "| --- | --- |":
+                        continue
+                    previous = i - 1
+                    while previous >= 0 and not lines[previous].strip():
+                        previous -= 1
+                    if previous < 0 or not lines[previous].startswith("Actual separate lexical control"):
+                        continue
+                    for j in range(i + 2, len(lines)):
+                        row = re.fullmatch(r"(\|[ \t]*)([^|\r\n]+)(\|[^|\r\n]*\|[ \t]*(?:\r?\n)?)", lines[j])
+                        if row is None:
+                            break
+                        value = row[2].strip().removeprefix("backtick-quoted ").strip("\x60")
+                        if value in {prefix + "fixture@1", prefix + "fixture/v2"}:
+                            controls.add(value)
+                            lines[j] = row[1] + row[3]
+                text = "".join(lines)
+            if controls:
+                findings.append({
+                    "severity": "info",
+                    "kind": "negative-control-profile-reference",
+                    "negative_control_evidence_only": True,
+                    "path": display,
+                    "matches": sorted(controls),
+                })
             matches = sorted(set(pattern.findall(text)))
-            # Only named lexical fixtures in dated reconciliation evidence are informational.
-            # This does not exempt active source, other counters, or unmarked prose.
-            if (
-                re.fullmatch(r"maintenance/\d{4}-\d{2}-\d{2}-document-code-reconciliation\.md", display)
-                and "Actual separate lexical control" in text
-                and "| Constructed input | Observed match |" in text
-            ):
-                controls = [value for value in matches if value in {prefix + "fixture@1", prefix + "fixture/v2"}]
-                if controls:
-                    findings.append({
-                        "severity": "info",
-                        "kind": "negative-control-profile-reference",
-                        "negative_control_evidence_only": True,
-                        "path": display,
-                        "matches": controls,
-                    })
-                    matches = [value for value in matches if value not in controls]
             if matches:
                 record = {"path": display, "matches": matches}
                 historical = display.startswith("docs/03-maintenance-and-audit/history/")

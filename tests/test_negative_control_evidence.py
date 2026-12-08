@@ -9,12 +9,24 @@ from core.maintenance_cadence import PROFILE, build_report
 class NegativeControlEvidence(unittest.TestCase):
     def test_negative_control_scope_and_active_violation(self):
         prefix = PROFILE.split("/", 1)[0] + "/"
-        marker = "Actual separate lexical control\n| Constructed input | Observed match |\n"
+        lead = "Actual separate lexical control\n\n"
+        header = "| Constructed input | Observed match |\n| --- | --- |\n"
+        marker = lead + header
+        path = "maintenance/2026-12-05-document-code-reconciliation.md"
+        fixture = prefix + "fixture@1"
+        row = f"| {fixture} | true |\n"
         cases = [
-            ("maintenance/2026-12-05-document-code-reconciliation.md", marker + prefix+"fixture@1", 0, 1),
-            ("maintenance/2026-12-05-document-code-reconciliation.md", prefix+"fixture@1", 1, 0),
-            ("core/active.py", marker + prefix+"fixture@1", 1, 0),
-            ("maintenance/2026-12-05-document-code-reconciliation.md", marker+prefix+"fixture@1 "+prefix+"active@9", 1, 1),
+            (path, marker + row, 0, 1),
+            (path, fixture, 1, 0),
+            ("core/active.py", marker + row, 1, 0),
+            (path, marker + row + f"| {prefix}active@9 | true |\n", 1, 1),
+            (path, marker + row + "\n" + fixture, 1, 1),
+            (path, fixture + "\n\n" + marker + row, 1, 1),
+            (path, marker + row + "\n" + header + row, 1, 1),
+            (path, lead + "Text before an unrelated table\n\n" + header + row, 1, 0),
+            (path, marker + f"| backtick-quoted `{fixture}` | true |\n", 0, 1),
+            (path, marker + f"| {fixture} | {fixture} |\n", 1, 1),
+            (path, marker + f"| {prefix}fixture/v2 | true |\n", 0, 1),
         ]
         for pathname, text, errors, evidence in cases:
             with self.subTest(pathname=pathname, text=text), tempfile.TemporaryDirectory() as tmp:
