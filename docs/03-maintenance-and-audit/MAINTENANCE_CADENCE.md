@@ -237,3 +237,7 @@ cadence label != duplicate PR requirement
 maintenance calibration != evidence-contract transition
 Draft PR != validation success
 ```
+
+## 2026-12-08 negative-control evidence classification
+
+Dated document/code reconciliation reports can retain the named `fixture` lexical negative controls under their explicit control-table heading. Those two constructed tokens are informational evidence, not current exported profile identifiers. Other counters in the same report, unmarked prose and active source still produce errors. Existing historical-reference and calibration-age semantics are unchanged. This classification is structural maintenance only, not scientific acceptance.
