@@ -23,12 +23,24 @@
 - [#247](https://github.com/lostlight530/epistemic-pipeline/pull/247) separated identity from evidence and transfer: the same `claim_id` can refer to different record bodies; multiple references may share one source; a structurally checked record can still contain conflict. Transfer preserves ambiguity and conflict, and field-presence coverage is not scientific quality
 - [原始负例文件 / Original negative-case record](https://github.com/lostlight530/epistemic-pipeline/blob/cb981c884549ebf91d38185f544ab5e9d959900f/docs/02-examples-and-contracts/CLAIM_IDENTITY_NEGATIVE_CASES.md) 把当次范围限定为读源码，新增测试 `NOT_EXECUTED`、外部命题检验 `NOT_PERFORMED` / The negative-case record explicitly reports code reading, not new test executions or external proposition verification
 
+### 11-19 → 11-20｜不要在封套或移交时把歧义抹平 / Preserve ambiguity through the envelope and handoff
+
+- [#256](https://github.com/lostlight530/epistemic-pipeline/pull/256) 把 15 日的同名反例落实到证据封套：同一个 `claim_id` 可以来自多个状态、对应多份正文；保留来源状态和正文摘要集合，并且只在各自身份唯一时填写相应单值；[原始回归源码](https://github.com/lostlight530/epistemic-pipeline/blob/e3dc26ae5fb4eb4c5917059729239645c976d52b/tests/test_cross_repo_contract.py) 刻意使用两份不同正文复用同一 ID；保留歧义不是消解冲突
+- [#256](https://github.com/lostlight530/epistemic-pipeline/pull/256) carried the Nov 15 counterexample into the evidence envelope: one `claim_id` can originate in several states and identify different bodies. Collections survive and singular fields are populated only when their corresponding identity is unique. The retained fixture uses two bodies with the same ID; preserving ambiguity is not adjudication
+- [#261](https://github.com/lostlight530/epistemic-pipeline/pull/261) 又把边界放到接收方入口：错误的声明集合、空白 ID、非对象观测或非对象数组冲突显式报错，不将坏输入静默变成空传输或无冲突记录；这项防止信息丢失，不判断证据是否充分
+- [#261](https://github.com/lostlight530/epistemic-pipeline/pull/261) then required the receiver to reject malformed claim collections, blank IDs and invalid observation or conflict shapes rather than silently report an empty or conflict-free transfer. The guarantee concerns preservation, not evidentiary sufficiency
+
 ### 11-24｜上游参照：发现时默认与实际调用要分开 / Upstream comparator: discovery defaults are not the call
 
 - [OpenAI Agents Python v0.26.0](https://github.com/openai/openai-agents-python/releases/tag/v0.26.0)（2026-11-24 03:15:47 UTC）发布记录将 [MCP 单次调用元数据优先于发现阶段默认值](https://github.com/openai/openai-agents-python/commit/7f6f5ea075646ad13651fad96ac30b6e37da230b) 与 [会话历史保留脱敏边界](https://github.com/openai/openai-agents-python/commit/6f45b21d42bceb68dd5db397b95d4df575689d77) 列为修正；与十月 O11/S11 关注工具注解、未决审批与压缩相比，十一月可见的推进是：记录不仅要保留元数据，还要能区分默认值、覆盖值和最后进入哪个边界的数据
 - [OpenAI Agents Python v0.26.0](https://github.com/openai/openai-agents-python/releases/tag/v0.26.0) reports that [per-call MCP metadata overrides discovery defaults](https://github.com/openai/openai-agents-python/commit/7f6f5ea075646ad13651fad96ac30b6e37da230b) and that [handoff redaction is preserved in session history](https://github.com/openai/openai-agents-python/commit/6f45b21d42bceb68dd5db397b95d4df575689d77). October O11/S11 concerned tool annotations and unresolved approval during compaction; the November comparison asks which values and data actually reach the relevant boundary
 - Evidence status / 证据状态: `PUBLISHER_RELEASE_AND_LINKED_SOURCE`, one vendor family, no SDK tests run here. Different targets: MCP call metadata is not this repository's graph input, and neither determines claim truth. 同一发布者来源，不是独立复验，亦未引入 SDK 依赖；MCP 调用元数据不是本仓图输入，两者均不裁定命题真值
 - Calendar control / 日期对照: upstream [v0.26.1](https://github.com/openai/openai-agents-python/releases/tag/v0.26.1) published 2026-11-30 18:53:08 UTC, i.e. 2026-12-01 02:53:08 in Shanghai, outside this narrative's November cut even though the UTC release label says November 30 / 上游 0.26.1 的 UTC 日期为 11 月 30 日，但在上海对应 12 月 1 日，不计入本月
+
+### 11-26｜拒绝看起来成功的有损移交 / Reject apparently successful, lossy transfer
+
+- [#279](https://github.com/lostlight530/epistemic-pipeline/pull/279) 延伸 20 日的检查：声明来源、正文摘要及证据引用等集合必须是非空字符串组成的数组（允许集合本身为空、缺省或为 null），已提供的歧义标记必须是布尔值；例如字符串 `"false"` 不能当作布尔值接受；[原始回归源码](https://github.com/lostlight530/epistemic-pipeline/blob/c1999a3fb9566745727680262cf519b84617d60f/tests/test_cross_repo_contract.py) 同时保留合法输入和畸形输入用例
+- [#279](https://github.com/lostlight530/epistemic-pipeline/pull/279) extended that validation to origins, digests, references and ambiguity flags. Reference collections may be absent, null or arrays of nonempty strings; supplied flags must be Boolean, not strings like `"false"`. The November code and regression sources establish the contract and its designed test cases, not a new execution in this reconstruction or an external claim verification
 
 ### 11-30｜日历到点、审计交付与执行可分别核对 / Calendar metadata, audit delivery and execution are separately checkable
 
