@@ -1,4 +1,4 @@
-# 2026-Q4 / 11 — monthly research reconstruction / 11 月研究回顾
+# 2026 年 11 月｜全球研究证据如何追溯、关联与交接 / Global research evidence and provenance
 
 ## 时间与方法身份 / Time and method identity
 
@@ -7,8 +7,34 @@
 - Scope / 范围: `SOURCE_BOUNDED / RETROSPECTIVE`. Selected first-parent merges, retained document blobs and original upstream release records; not an exhaustive scientific survey or prospective Stage execution. 选取第一父链合并、保留文档及上游原始发布记录，不是全面科学综述或当期 Stage 执行
 - Local historical cut / 本仓截面: [`32a6b0847ac4e2d91cccf805ffdcdc6051e88781`](https://github.com/lostlight530/epistemic-pipeline/commit/32a6b0847ac4e2d91cccf805ffdcdc6051e88781), 2026-11-30 19:34:17 +08:00. Last visible first-parent position in the selected calendar window, not an all-day runner receipt. 此时间窗第一父链最后可见位置，不是全天执行回执
 - Stage status / 阶段状态: `IN_PROGRESS / QUARTER_OPEN`. This narrative does not replace the [October reconstruction](MONTH_2026_10_RECONSTRUCTION.md), [Stage brief](STAGE_BRIEF.md) or the [original source register](SOURCE_OBJECT_REGISTER.md), and does not alter their source cutoffs. 本文与十月原稿、阶段说明及原始来源登记并列，不更改它们原有的来源截止线
+- Editorial revision / 本次修订: `2026-12-10` (Asia/Shanghai); selected international original sources lead the narrative; repository history is comparison only / 国际公开一手来源为主，本仓历史仅作对照；不改变 11 月事件窗、10 月阶段登记或历史执行状态
 
-## 月度主线：让证据能够交接，但不扩大它的授权 / From evidence handoff to explicit limits
+## 全球证据与溯源 / Global evidence and provenance
+
+### 11 月 11 日｜ELIXIR：工作流版本与一次执行是两个对象
+
+[ELIXIR 数据管理手册](https://elixir-europe.github.io/ds-handbook/g-fair-computational-workflows)用 Nextflow 说明，登记或引用一个工作流版本，只标识可执行定义；要追溯某次产出，还须保存输入、参数、工具版本与输出。指南区分了 Workflow Run RO-Crate 等执行记录与工作流本身，并指出示例中的记录机制要显式启用。它是公开方法指南，不是本月发布的 RO-Crate 规范，也不证明指南所述机制在任意工作流上已开启
+
+The [ELIXIR Data Stewardship Handbook](https://elixir-europe.github.io/ds-handbook/g-fair-computational-workflows) distinguishes a citable workflow version from an execution record tied to particular inputs, parameters, versions and outputs. Its Nextflow example needs explicit provenance capture. The guidance establishes what to collect, not evidence that a particular workflow collected it or that the resulting conclusion is true
+
+### 11-24｜上游参照：发现时默认与实际调用要分开 / Upstream comparator: discovery defaults are not the call
+
+- [OpenAI Agents Python v0.26.0](https://github.com/openai/openai-agents-python/releases/tag/v0.26.0)（2026-11-24 03:15:47 UTC）发布记录将 [MCP 单次调用元数据优先于发现阶段默认值](https://github.com/openai/openai-agents-python/commit/7f6f5ea075646ad13651fad96ac30b6e37da230b) 与 [会话历史保留脱敏边界](https://github.com/openai/openai-agents-python/commit/6f45b21d42bceb68dd5db397b95d4df575689d77) 列为修正；与十月 O11/S11 关注工具注解、未决审批与压缩相比，十一月可见的推进是：记录不仅要保留元数据，还要能区分默认值、覆盖值和最后进入哪个边界的数据
+- [OpenAI Agents Python v0.26.0](https://github.com/openai/openai-agents-python/releases/tag/v0.26.0) reports that [per-call MCP metadata overrides discovery defaults](https://github.com/openai/openai-agents-python/commit/7f6f5ea075646ad13651fad96ac30b6e37da230b) and that [handoff redaction is preserved in session history](https://github.com/openai/openai-agents-python/commit/6f45b21d42bceb68dd5db397b95d4df575689d77). October O11/S11 concerned tool annotations and unresolved approval during compaction; the November comparison asks which values and data actually reach the relevant boundary
+- Evidence status / 证据状态: `PUBLISHER_RELEASE_AND_LINKED_SOURCE`, one vendor family, no SDK tests run here. Different targets: MCP call metadata is not this repository's graph input, and neither determines claim truth. 同一发布者来源，不是独立复验，亦未引入 SDK 依赖；MCP 调用元数据不是本仓图输入，两者均不裁定命题真值
+- Calendar control / 日期对照: upstream [v0.26.1](https://github.com/openai/openai-agents-python/releases/tag/v0.26.1) published 2026-11-30 18:53:08 UTC, i.e. 2026-12-01 02:53:08 in Shanghai, outside this narrative's November cut even though the UTC release label says November 30 / 上游 0.26.1 的 UTC 日期为 11 月 30 日，但在上海对应 12 月 1 日，不计入本月
+
+### 11 月 25–26 日｜OpenAlex：将原始引文与图谱匹配分开
+
+十月的 OpenAI Agents Python v0.24.0 已让工具注解和等待审批的状态成为研究对象。十一月 v0.26.0 继续追问：工具发现时的默认元数据与实际调用不一致，溯源到底该保存哪一个？答案是分开保存，下文保留确切版本与差分。另一条外部线来自 [OpenAlex 引用方法文档](https://help.openalex.org/data/works/citations/) 和[原始参考文献接口说明](https://help.openalex.org/data/works/references/)：有编号的引用与无编号的文本匹配走不同路径，低置信匹配可以留空；11 月 26 日起每日快照开始包含参考文献明细。一个匹配的边、原文引用行、来源给出的 DOI，是三种记录，不能以边覆盖原文，也不能把无匹配读成没引用
+
+October's SDK case concerned tool annotations and pending approval. The November v0.26.0 case asks which metadata actually reached the call rather than which defaults discovery returned. [OpenAlex's citations methodology](https://help.openalex.org/data/works/citations/) and [reference-list documentation](https://help.openalex.org/data/works/references/) expose a parallel distinction: printed references, source identifiers, and graph matches are separate records. Low-confidence matches can stay unresolved, and the line-level data became available in daily snapshots on November 26. A matched citation is a graph claim, not proof that the cited work supports a proposition
+
+这三件事没有共同运行，也不是相互复现。它们形成一条可对照的证据链：保存当时实际发生的输入与调用，保留可移交的来源对象，再单独记录后来生成的关系及未确认项。本仓封套保留多个来源状态与正文摘要，是对这个问题的本地例子，不是对外部系统的复跑验收
+
+These are different systems and not independent replications of one another. Their common lesson is to retain original evidence, actual execution choices, and derived relationships separately. The repository envelope below is a local comparison, not a replay of any external system
+
+## 本仓对照：证据移交与边界 / Repository comparison: evidence handoff and limits
 
 ### 11-05 → 11-12｜先给交接与失败可核验的边界 / Give handoff and failure observable boundaries
 
@@ -29,13 +55,6 @@
 - [#256](https://github.com/lostlight530/epistemic-pipeline/pull/256) carried the Nov 15 counterexample into the evidence envelope: one `claim_id` can originate in several states and identify different bodies. Collections survive and singular fields are populated only when their corresponding identity is unique. The retained fixture uses two bodies with the same ID; preserving ambiguity is not adjudication
 - [#261](https://github.com/lostlight530/epistemic-pipeline/pull/261) 又把边界放到接收方入口：错误的声明集合、空白 ID、非对象观测或非对象数组冲突显式报错，不将坏输入静默变成空传输或无冲突记录；这项防止信息丢失，不判断证据是否充分
 - [#261](https://github.com/lostlight530/epistemic-pipeline/pull/261) then required the receiver to reject malformed claim collections, blank IDs and invalid observation or conflict shapes rather than silently report an empty or conflict-free transfer. The guarantee concerns preservation, not evidentiary sufficiency
-
-### 11-24｜上游参照：发现时默认与实际调用要分开 / Upstream comparator: discovery defaults are not the call
-
-- [OpenAI Agents Python v0.26.0](https://github.com/openai/openai-agents-python/releases/tag/v0.26.0)（2026-11-24 03:15:47 UTC）发布记录将 [MCP 单次调用元数据优先于发现阶段默认值](https://github.com/openai/openai-agents-python/commit/7f6f5ea075646ad13651fad96ac30b6e37da230b) 与 [会话历史保留脱敏边界](https://github.com/openai/openai-agents-python/commit/6f45b21d42bceb68dd5db397b95d4df575689d77) 列为修正；与十月 O11/S11 关注工具注解、未决审批与压缩相比，十一月可见的推进是：记录不仅要保留元数据，还要能区分默认值、覆盖值和最后进入哪个边界的数据
-- [OpenAI Agents Python v0.26.0](https://github.com/openai/openai-agents-python/releases/tag/v0.26.0) reports that [per-call MCP metadata overrides discovery defaults](https://github.com/openai/openai-agents-python/commit/7f6f5ea075646ad13651fad96ac30b6e37da230b) and that [handoff redaction is preserved in session history](https://github.com/openai/openai-agents-python/commit/6f45b21d42bceb68dd5db397b95d4df575689d77). October O11/S11 concerned tool annotations and unresolved approval during compaction; the November comparison asks which values and data actually reach the relevant boundary
-- Evidence status / 证据状态: `PUBLISHER_RELEASE_AND_LINKED_SOURCE`, one vendor family, no SDK tests run here. Different targets: MCP call metadata is not this repository's graph input, and neither determines claim truth. 同一发布者来源，不是独立复验，亦未引入 SDK 依赖；MCP 调用元数据不是本仓图输入，两者均不裁定命题真值
-- Calendar control / 日期对照: upstream [v0.26.1](https://github.com/openai/openai-agents-python/releases/tag/v0.26.1) published 2026-11-30 18:53:08 UTC, i.e. 2026-12-01 02:53:08 in Shanghai, outside this narrative's November cut even though the UTC release label says November 30 / 上游 0.26.1 的 UTC 日期为 11 月 30 日，但在上海对应 12 月 1 日，不计入本月
 
 ### 11-26｜拒绝看起来成功的有损移交 / Reject apparently successful, lossy transfer
 
