@@ -26,6 +26,8 @@ Keep structural state, source authority, evidence sufficiency, correctness, and 
 
 List exact tests, validators, schema checks, provider fixtures, or other commands actually run and their observed results.
 
+For a research verification claim, identify the reviewed commit and evidence receipt, the verification role, and the exact scope. Separate checking claim/evidence links or call/trace identity from evaluating evidence sufficiency or accepting an external effect. Record independent acceptance only if it was actually performed; merge is a separate decision.
+
 ## Known limits / verification not performed
 
 List relevant checks, provider routes, environments, external sources, or reproductions not exercised. Do not present contract inspection as execution evidence.
