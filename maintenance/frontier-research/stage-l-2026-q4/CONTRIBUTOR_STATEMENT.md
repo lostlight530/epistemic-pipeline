@@ -6,3 +6,7 @@
 - Responsible human/governance context: maintenance request in the ongoing project conversation; authorship of upstream release objects belongs to their respective projects; independently verified responsible scholarly authorship `UNKNOWN`.
 - No claim of human independent review, scientific peer review, signed attestation, sandbox execution, local test or experimental reproduction.
 - Source cutoff 2026-10-19; Stages A–H and earlier longitudinal records left intact.
+
+## December 10 non-scheduled extension
+
+Relay performed known-source retrieval, release identity and constituent ancestry checks, qualitative analysis, evidence curation and same-producer documentary review on 2026-12-10 Asia/Shanghai. Instruments: connected public GitHub reads and W3C publication reads. The original author and Oct 19 methodology above are unchanged. No independent acceptance, external reviewer, tool execution or benchmark was observed for this addendum

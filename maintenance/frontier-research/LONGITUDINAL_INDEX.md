@@ -6,7 +6,8 @@
 - **Specification:** `2026-09-19-first-batch`
 - **Index period coverage (navigation as of 2026-10-28):** Stages A–L (`2024-Q1`–`2026-Q4`). The first registry table below lists **A–G**; Stage **H** is documented in a subsequent historical section, and Stages **I–L** in the later dated 2026-10-19 expansion. Source-bounded completion for earlier periods is not independent validation; Stage **L** remains `MONTH_OPEN / STAGE_NOT_COMPLETE` with selected October source cut at `2026-10-19`.
 - **Pre-2026 Stage A–H registry identity checkpoint:** `2026-10-04` (historical routing only; I–L extended on 2026-10-19)
-- **Current maintenance relation through:** 2026-11-12 — [November 12 original A2](annotations/2026-11-12_A2_MONTH_RELATION.md) exact current-main blob `1a253f3192e6456068d2e309f74512ba183a76f3` / merged PR #234; November `OPEN`, Stage L `IN_PROGRESS`, O11 OpenAI Agents Python v0.24.0 October 19 source retained. Previous [November 11 original A2](annotations/2026-11-11_A2_MONTH_RELATION.md) blob `6de9bbd5f91faf7ac65b0e75e9d5f4cfc45a6e76` remains historical. This is a forward navigation correction, not part of the original A2 PR #234 additions, SDK runtime, approval or tool effect.
+- **Reader route / 阶段导读:** [A–L research history](README.md#stage-research-history) covers the archived research questions; the separately dated December note below is an open-stage research observation, not a maintenance close
+- **Historical independent A2 checkpoint (not current research coverage):** 2026-11-12 — [November 12 original A2](annotations/2026-11-12_A2_MONTH_RELATION.md) exact current-main blob `1a253f3192e6456068d2e309f74512ba183a76f3` / merged PR #234; November `OPEN`, Stage L `IN_PROGRESS`, O11 OpenAI Agents Python v0.24.0 October 19 source retained. Previous [November 11 original A2](annotations/2026-11-11_A2_MONTH_RELATION.md) blob `6de9bbd5f91faf7ac65b0e75e9d5f4cfc45a6e76` remains historical. This is a forward navigation correction, not part of the original A2 PR #234 additions, SDK runtime, approval or tool effect.
 - **Previous current-relation pointer retained:** [Nov05 A2](annotations/2026-11-05_A2_MONTH_RELATION.md); its original source-time validity and PR receipts are not rewritten.
 
 ## Boundary
@@ -17,6 +18,10 @@ index != current repository authority
 stage-registry identity date != current maintenance relation-through date
 index = navigation + temporal/correction routing
 ```
+
+## Native frontier route as of 2026-12-10 / 非定时研究路由
+
+Stage L / 2026-Q4 remains `IN_PROGRESS / QUARTER_OPEN`. Retain the [October reconstruction](stage-l-2026-q4/MONTH_2026_10_RECONSTRUCTION.md), [November retrospective](stage-l-2026-q4/MONTH_2026_11_RECONSTRUCTION.md), and [2024–2026 cross-year synthesis](longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-10-19.md) at their own cutoffs. December route: [method](stage-l-2026-q4/STAGE_BRIEF.md#december-10-successor-scope--december-as-of) · [objects and provenance](stage-l-2026-q4/SOURCE_OBJECT_REGISTER.md#december-10-source-register-addendum--december-as-of) · [evidence and findings](stage-l-2026-q4/EVIDENCE_CHART.md#december-10-evidence-extension--december-as-of) · [review](stage-l-2026-q4/RESEARCH_REVIEW.md#december-10-addendum-review--december-as-of). This is navigation for native, non-scheduled research, not an amendment to an A1/A2/D-series record or to the dated current-maintenance-relation pointer above
 
 ## Stage registry
 

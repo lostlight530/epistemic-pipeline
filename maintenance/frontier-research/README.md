@@ -87,6 +87,28 @@ Every instantiated stage records the specification/template version it used. Lat
 
 See [FIRST_BATCH_SPECIFICATION.md](FIRST_BATCH_SPECIFICATION.md) for the complete artifact relationships, completion rules, and authority boundaries.
 
+<a id="stage-research-history"></a>
+## A–L research history / A–L 阶段研究脉络
+
+Read this as a guide to the recorded research, not a list of repository releases or independent reproductions. A–K link to their archived syntheses; L links to the open brief. The 35 monthly reconstructions through November, source registers, reviews, and cross-year syntheses remain separately dated in the [longitudinal index](LONGITUDINAL_INDEX.md)
+
+这是研究脉络导读，不是本仓发布日志，也不代表独立复现实验。A–K 指向已归档的综合，L 指向开放阶段简报；截至 11 月的 35 份月度重建、选源、评审和跨年综合在[纵向索引](LONGITUDINAL_INDEX.md)保留各自日期
+
+| Stage / 阶段 | What it records / 记录重点 | Status / 状态 |
+| --- | --- | --- |
+| [A · 2024-Q1](stage-a-2024-q1/STAGE_SYNTHESIS.md) | Versioned evidence envelopes, conditional behavior and revision comparability / 可版本化证据封套、条件行为与改版可比性 | Archived synthesis / 已归档综合 |
+| [B · 2024-Q2](stage-b-2024-q2/STAGE_SYNTHESIS.md) | Conditional capability, contamination and live refresh / 条件能力、数据污染与动态题库 | Archived synthesis / 已归档综合 |
+| [C · 2024-Q3](stage-c-2024-q3/STAGE_SYNTHESIS.md) | Benchmark vintage, evaluator authority and configuration identity / 题库批次、评估权威与配置身份 | Archived synthesis / 已归档综合 |
+| [D · 2024-Q4](stage-d-2024-q4/STAGE_SYNTHESIS.md) | Measurement scope, freshness, grounded answers and judge ensembles / 测量范围、时效、依据与多裁判 | Archived synthesis / 已归档综合 |
+| [E · 2025-Q1](stage-e-2025-q1/STAGE_SYNTHESIS.md) | HLE, SWE-Lancer and QuestBench: task and grading identity / HLE、SWE-Lancer 与 QuestBench：任务及评分身份 | Archived synthesis / 已归档综合 |
+| [F · 2025-Q2](stage-f-2025-q2/STAGE_SYNTHESIS.md) | PaperBench, Terminal-Bench and τ²-Bench execution evidence / PaperBench、Terminal-Bench 与 τ²-Bench 执行证据 | Archived synthesis / 已归档综合 |
+| [G · 2025-Q3](stage-g-2025-q3/STAGE_SYNTHESIS.md) | Policy, tool orchestration and long-horizon trajectories / 策略、工具编排与长程轨迹 | Archived synthesis / 已归档综合 |
+| [H · 2025-Q4](stage-h-2025-q4/STAGE_SYNTHESIS.md) | Trajectory correctness, dynamic cost and MCP evaluation environments / 轨迹正确性、动态成本与 MCP 评估环境 | Archived synthesis / 已归档综合 |
+| [I · 2026-Q1](stage-i-2026-q1/STAGE_SYNTHESIS.md) | Agents SDK handoffs, approval, resume and rejection records / Agents SDK 交接、审批、恢复与拒绝记录 | Archived synthesis / 已归档综合 |
+| [J · 2026-Q2](stage-j-2026-q2/STAGE_SYNTHESIS.md) | Sandbox snapshots, policy validation and input guardrails / 沙箱快照、策略核验与输入约束 | Archived synthesis / 已归档综合 |
+| [K · 2026-Q3](stage-k-2026-q3/STAGE_SYNTHESIS.md) | MCP revision, tool orchestration and replay/approval boundaries / MCP 修订、工具编排及重放与审批边界 | Archived synthesis / 已归档综合 |
+| [L · 2026-Q4](stage-l-2026-q4/STAGE_BRIEF.md) | Approval compaction, invocation identity and effect receipts / 审批压缩、调用身份与效果回执 | OPEN / 未到期 |
+
 ## Dated annual and cross-year synthesis route (2026-10-19)
 
 Monthly reconstruction is a time-bounded evidence input. A quarterly Stage is a three-month research project containing issue-driven Research Parts, register/chart, synthesis, review and handoff; annual/cross-year synthesis integrates Stage findings rather than creating another Stage.
@@ -107,6 +129,12 @@ Subject-specific Research Parts **within** each quarter remain distinct from mon
 - [2026-10-19 stage-registry/index reconciliation](corrections/RECONCILIATION_2026-10-19_STAGE_I_TO_L.md)
 
 Earlier index assertions `Stage I NOT_EVIDENCED` are **historical observations at their own as-of time**; this dated research adds new native artifacts but does not retroactively claim previously executed Stage I runs. `Source release announcement != repository execution`, `same-producer review != independent validation`, `Q4 month != completed quarter`.
+
+## December 10 frontier research update / 12 月 10 日前沿研究增量
+
+Stage L is still `IN_PROGRESS / QUARTER_OPEN`. The [December 10 evidence extension](stage-l-2026-q4/EVIDENCE_CHART.md#december-10-evidence-extension--december-as-of) studies tool-call correlation versus effect acceptance using one additional versioned release and a historical provenance comparator. [Brief and method](stage-l-2026-q4/STAGE_BRIEF.md#december-10-successor-scope--december-as-of) · [Source identities](stage-l-2026-q4/SOURCE_OBJECT_REGISTER.md#december-10-source-register-addendum--december-as-of) · [Documentary review](stage-l-2026-q4/RESEARCH_REVIEW.md#december-10-addendum-review--december-as-of)
+
+12 月 10 日按实质证据补充，不另建月度文件或定时任务。10 月 19 日的原始选源和跨年综合、11 月回顾均保留各自时间窗；12 月尚未到期的时段不填写。当前仅支持“哪些记录可关联”，不支持“外部效果已发生”
 
 ## 2026 MCP tool-policy supplementary source record (2026-10-19)
 
