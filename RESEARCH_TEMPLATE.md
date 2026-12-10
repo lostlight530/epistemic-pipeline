@@ -212,6 +212,8 @@ Complete when this record produces a reusable artifact or reports a rerun; other
 - Comparison criterion and expected observable:
 - Produced artifact references and byte hashes, where applicable:
 - Observed comparison result and unresolved differences:
+- Verification scope and role / 核验范围与角色: producer readback, separate review or independent replay; name the exact revision and assessed claim or evidence envelope, trace/checkpoint and effect receipt where applicable / 声明或证据封套、轨迹或检查点及适用的效果回执
+- Untested assumptions and independent acceptance status / 未测前提与独立验收状态: identify the public receipt when available; otherwise report `NOT_EXECUTED` or `UNKNOWN` as applicable
 
 Run artifacts: identify graph/input configuration, runtime policy, run/checkpoint identity and the evidence envelope when produced.
 

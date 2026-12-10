@@ -156,6 +156,10 @@ Preserve historical stage/maintenance records and correction chronology. Later a
 
 Use `OPEN_RESEARCH.md` for research-method/positioning changes and `RESEARCH_TEMPLATE.md` for new research records. State claim identity, evidence set, run/graph/checkpoint identity, procedure actually executed, conflicts, unresolved ambiguity, and historical impact.
 
+A reviewer may confirm a claim–source or trace–checkpoint link without rerunning the workflow or adjudicating evidence sufficiency. An independent acceptance statement must name the assessed claim or effect and any unresolved conflict; transfer and merge establish neither
+
+审阅者可只核对声明与来源、轨迹与检查点的关联，不等于重跑工作流或判定证据充分。声称独立验收时须写明核验的声明或效果及未决冲突，移交和合并都不证明这些结果
+
 ## Permanent boundary
 
 ```text
