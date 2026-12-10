@@ -18,6 +18,10 @@ stage-registry identity date != current maintenance relation-through date
 index = navigation + temporal/correction routing
 ```
 
+## Native frontier route as of 2026-12-10 / 非定时研究路由
+
+Stage L / 2026-Q4 remains `IN_PROGRESS / QUARTER_OPEN`. Retain the [October reconstruction](stage-l-2026-q4/MONTH_2026_10_RECONSTRUCTION.md), [November retrospective](stage-l-2026-q4/MONTH_2026_11_RECONSTRUCTION.md), and [2024–2026 cross-year synthesis](longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-10-19.md) at their own cutoffs. December route: [method](stage-l-2026-q4/STAGE_BRIEF.md#december-10-successor-scope--december-as-of) · [objects and provenance](stage-l-2026-q4/SOURCE_OBJECT_REGISTER.md#december-10-source-register-addendum--december-as-of) · [evidence and findings](stage-l-2026-q4/EVIDENCE_CHART.md#december-10-evidence-extension--december-as-of) · [review](stage-l-2026-q4/RESEARCH_REVIEW.md#december-10-addendum-review--december-as-of). This is navigation for native, non-scheduled research, not an amendment to an A1/A2/D-series record or to the dated current-maintenance-relation pointer above
+
 ## Stage registry
 
 | Stage | Period | Window | Type | Design | Coverage | Status | Synthesis | Review | Handoff |

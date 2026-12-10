@@ -108,6 +108,12 @@ Subject-specific Research Parts **within** each quarter remain distinct from mon
 
 Earlier index assertions `Stage I NOT_EVIDENCED` are **historical observations at their own as-of time**; this dated research adds new native artifacts but does not retroactively claim previously executed Stage I runs. `Source release announcement != repository execution`, `same-producer review != independent validation`, `Q4 month != completed quarter`.
 
+## December 10 frontier research update / 12 月 10 日前沿研究增量
+
+Stage L is still `IN_PROGRESS / QUARTER_OPEN`. The [December 10 evidence extension](stage-l-2026-q4/EVIDENCE_CHART.md#december-10-evidence-extension--december-as-of) studies tool-call correlation versus effect acceptance using one additional versioned release and a historical provenance comparator. [Brief and method](stage-l-2026-q4/STAGE_BRIEF.md#december-10-successor-scope--december-as-of) · [Source identities](stage-l-2026-q4/SOURCE_OBJECT_REGISTER.md#december-10-source-register-addendum--december-as-of) · [Documentary review](stage-l-2026-q4/RESEARCH_REVIEW.md#december-10-addendum-review--december-as-of)
+
+12 月 10 日按实质证据补充，不另建月度文件或定时任务。10 月 19 日的原始选源和跨年综合、11 月回顾均保留各自时间窗；12 月尚未到期的时段不填写。当前仅支持“哪些记录可关联”，不支持“外部效果已发生”
+
 ## 2026 MCP tool-policy supplementary source record (2026-10-19)
 
 - [Stage J additional official SDK release evidence](annotations/expansion/2026-10-19_STAGE_J_MCP_APPROVAL_SCHEMA_SOURCE_DELTA.md) — April callable approval and May tool-schema preservation as dated evidence candidates; original Stage J study and source IDs are not rewritten.

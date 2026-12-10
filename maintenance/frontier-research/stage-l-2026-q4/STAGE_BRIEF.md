@@ -35,3 +35,12 @@ Extract date/version, source family, release-described change, inferred evidence
 
 ## Review and guardrails
 claim indexed != claim true; evidence linked != evidence sufficient; heuristic score != probability; runtime-policy pass != truth; claim transfer != acceptance; provenance != truth. A same-producer methodological review is required before closed-stage conclusion; independent review and local execution are not implied.
+
+## December 10 successor scope / December AS-OF
+
+- **Amendment date and cutoff:** 2026-12-10 Asia/Shanghai; December 1 through `2026-12-10T13:48:22+08:00` (`05:48:22Z`), not the whole month or day. This is a non-scheduled, post-selection documentary extension to the original October scope, not preregistration
+- **Design and achieved coverage:** `LIVE_FRONTIER_RESEARCH + TARGETED_EVIDENCE_SYNTHESIS / SOURCE_BOUNDED`. Which invocation claims can be linked by call identity, and what additional records are needed for an external effect or a receiving-side acceptance claim?
+- **Eligibility:** Include directly relevant, stable, versioned upstream releases published in the bounded December window. Include exact constituent revisions for inspecting behavior and evidence limits. A fixed historical Recommendation may supply a conceptual control; it is not a December event or an SDK-verification source. Exclude same-origin duplication from corroboration and hold runtime equivalence and downstream adoption
+- **Discovery actually used:** Public GitHub REST release-by-tag and tag-ref metadata for `openai/openai-agents-python@v0.27.0`, two exact commit diffs and compare endpoints to the tagged commit; fixed W3C PROV-DM Recommendation generation and derivation sections. Known-source retrieval, not an ecosystem census
+- **Extraction and boundary:** Version, release time, input and observation surface, correlation identity, authority decision, receiver receipt, distinct source families, counterexamples and independent validation state. Evidence and analysis live in the existing [chart](EVIDENCE_CHART.md#december-10-evidence-extension--december-as-of); no new month file, synthesis or handoff
+- **Status:** `IN_PROGRESS / QUARTER_OPEN`. October Part L1 and the 10.19 cut remain historical. The November retrospective is separate; this amendment does not restate it or imply that December after the cutoff has been studied

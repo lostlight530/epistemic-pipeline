@@ -29,3 +29,15 @@
 `PARTIAL_REVIEW_ONLY — STAGE_L_NOT_CLOSED`.
 
 The October month remains OPEN; November/December are future; no Stage L synthesis, final handoff or FRONTIER_STAGE_COMPLETE is permitted.
+
+## December 10 addendum review / December AS-OF
+
+The review above described the October cutoff; its statement about future months is not current status. This is `SAME_PRODUCER_REVIEW` of the new documentary evidence, not external scientific review
+
+| Axis | Disposition |
+|---|---|
+| Eligibility and chronology | One stable release on December 10 Shanghai time, though December 9 UTC. Original October and November records retain their own ownership and time scopes |
+| Object/source separation | One December object O12; the release and two constituent diffs are one family. PROV-DM is independent in origin but not runtime corroboration |
+| Counterevidence | Upstream test source preserves a rejected end marker with an ID; ordinary exports may omit the ID. Neither fact licenses absence-, authorization- or effect-claims outside the observed source scope |
+| Verification | Tag and commit ancestry read back. No installation, tool invocation, fixture execution, receiver replay or contract/runtime review was executed for these findings |
+| Completion | `PARTIAL_REVIEW_ONLY / STAGE_L_NOT_CLOSED`. No material documentation change is needed in frozen stages or the November retrospective for this addendum |
