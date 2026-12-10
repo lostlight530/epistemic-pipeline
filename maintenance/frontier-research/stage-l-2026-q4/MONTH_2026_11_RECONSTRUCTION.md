@@ -34,6 +34,26 @@ October's SDK case concerned tool annotations and pending approval. The November
 
 These are different systems and not independent replications of one another. Their common lesson is to retain original evidence, actual execution choices, and derived relationships separately. The repository envelope below is a local comparison, not a replay of any external system
 
+## Longitudinal continuity
+
+**2024 年至 2026 年 11 月 / 2024 to November 2026** · Added / 增补 `2026-12-10` Asia/Shanghai. This is a forward comparison against the [October 19 cross-year baseline](../longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-10-19.md), not a change to its cutoff or a Stage L close / 接续十月十九日跨年截面，不改变原档截止点，不结算 L 阶段
+
+**研究问题 / Question:** 一条结论经过工具、工作流或索引转手以后，哪些细节必须留下来，别人才能重新检查它？ / Which parts of a claim must survive transfer for someone else to challenge it?
+
+**2024 · 检索到来源，不等于有证据支撑 / Retrieval is not support.** [RAGTruth](https://arxiv.org/abs/2401.00396)保留回答与引用上下文的细粒度人工标注，使读者可以定位具体不受支持或与材料矛盾的内容；[2024 年综述](../longitudinal/LONGITUDINAL_SYNTHESIS_2024.md)把此类评估的样本、标注与结论分成不同对象。检测到一处冲突和对整篇回答作真伪裁决不是同一件事
+
+[RAGTruth](https://arxiv.org/abs/2401.00396) shows why a retrieved passage and support for an individual claim need separate records. Its annotations apply to the sampled answers and evaluation setting, not to every claim in a deployment
+
+**2025 · 最终得分之外，还要看运行条件 / A score cannot reconstruct a trajectory.** [CostBench v1](https://arxiv.org/abs/2511.02734v1)让成本和环境变化进入重规划评估；[2025 年综述](../longitudinal/LONGITUDINAL_SYNTHESIS_2025.md)沿这条线区分终态、可选工具、过程约束和评价者。两次任务都完成，不能由此断定它们面对相同阻塞或作出相同决策
+
+[CostBench v1](https://arxiv.org/abs/2511.02734v1) adds changing costs and replanning to the comparison. Equal completion status does not establish equal choices, available actions or costs. The benchmark's cost model does not measure real organizational spending
+
+**2026 年 10→11 月 · 区分原记录与后来推导的关系 / Separate original records and derived relationships.** 十月保留工具注解与待审批状态；十一月 SDK 的单次调用参数、ELIXIR 的运行级记录和 OpenAlex 的引文匹配，把问题具体化：当时有哪些选择、哪次执行产生了什么，后来是谁按什么方法建立了关系。可用的反例是原文印有引用、图谱却无匹配；可以核对原文和索引状态，不能直接作出处不存在或论点失实的判断
+
+October's annotations and pending approvals ask what state was available. November's SDK, workflow and indexing cases let us separately ask what was used, what was emitted and what a later transformation inferred. A printed but unmatched reference is a concrete counterexample to treating a missing graph edge as missing evidence in the source. No source here establishes independent acceptance of a claim or a replicated runtime result
+
+跨期叙事追踪的是证据问题，不暗示这些外部项目彼此导致变化，也不代表全域普及 / This follows an evidence question across periods, not a causal chain between projects or a claim of field-wide adoption
+
 ## 本仓对照：证据移交与边界 / Repository comparison: evidence handoff and limits
 
 ### 11-05 → 11-12｜先给交接与失败可核验的边界 / Give handoff and failure observable boundaries
