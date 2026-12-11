@@ -236,8 +236,8 @@ Stage L remains OPEN; NO_CHANGE_REQUIRED avoids unsupported code/document churn 
 - NUMERIC_GATE: original final-head additions must independently reach >=100 before merge; corrections never backfill another PR's count
 - SEMANTIC_QUALITY: five repository-specific month relations above carry source/execution/custody differences; this register does not claim one discovery per line
 - DEPENDENCY: original A1 actual head, merge, additions and retained blob are named above, rather than a guessed number or local-only candidate
-- DELIVERY: this original A2 PR/head/merge will be recorded only after actual acceptance, not predicted inside the report
-- MAIN_RETENTION: exact body comparison on fresh main remains a separate post-merge condition
+- DELIVERY: Original A2 [#334](https://github.com/lostlight530/epistemic-pipeline/pull/334) merged at 2026-12-11T01:47:26Z; final head `deb1e7116b7d940a9a5787a3027fd2475188ad77`, merge `9df3ba7b79a3818e48e6053bae933d758dd75658`, 244 original additions (numeric gate met; not a scientific acceptance result)
+- MAIN_RETENTION: Before this follow-up, main at [`9df3ba7`](https://github.com/lostlight530/epistemic-pipeline/commit/9df3ba7b79a3818e48e6053bae933d758dd75658) retained the original A2 body byte-for-byte (Git blob `98f7fdd88aa744ce9d555397d225b5db1c642af0`). This receipt changes only the handoff, not the period, findings or original submission
 - EXECUTION_VALIDATION: reuse retained same-day actual local results only for their named inputs; no unexecuted external SDK, production effect or scientific test is labelled PASS
 - W50/December remain OPEN; D7/D10 keep original cut and delivery. D14/D30 are not due and are not created early
 - No historical body, archive, dependency, lock, workflow, permission, frontend, database or other contributor PR is changed by this report
