@@ -1,6 +1,6 @@
 # Epistemic Pipeline Examples
 
-[Root README](../README.md) · [Claim Audit](../CLAIM_AUDIT_CONTRACT.md) · [Claim Transfer](../CLAIM_TRANSFER_CONTRACT.md) · [Maintenance](../MAINTENANCE_CADENCE.md) · [Document Status](../DOCUMENT_STATUS.md)
+[Root README](../README.md) · [Claim Audit](../docs/02-examples-and-contracts/CLAIM_AUDIT_CONTRACT.md) · [Claim Transfer](../docs/02-examples-and-contracts/CLAIM_TRANSFER_CONTRACT.md) · [Maintenance](../docs/03-maintenance-and-audit/MAINTENANCE_CADENCE.md) · [Document Status](../docs/03-maintenance-and-audit/DOCUMENT_STATUS.md)
 
 These examples show actual repository entry points. They are not GitHub workflow instructions and do not imply scientific validation
 
