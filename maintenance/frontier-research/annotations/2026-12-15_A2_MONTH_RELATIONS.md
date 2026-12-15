@@ -26,6 +26,14 @@ Current containers may mix old and new dated chunks; their current blob is not a
 No external actor independence, hidden scheduler completion or independent Human Review is inferred
 No new Special/Stage is claimed without its own trigger and execution evidence
 
+## 2026-12-15 maintenance readback: register delta
+
+At maintenance baseline `4203b3b10efa60acdb45f9c8bbc9f514c546e3a9`, joined the numbered A1 and A2 entries on repository-relative path and re-read each linked Git object. A1: 63 paths; A2: 64 paths. Shared: 63, all equal by blob; removed: 0; changed shared blobs: 0. Of 1 A2-only paths, one is the accepted A1 review dependency (PR #345); 0 are December 15 production records admitted by the wider window.
+
+There is no additional December 15 production object in this A1 → A2 register difference. Only the accepted A1 dependency is added to the register. It is not a new provider execution, an evidence-entailment decision, or scientific acceptance.
+
+This is a later structural readback of the two registers, not a replay of the original review. It does not change the original cutoff, scientific disposition, run status, or corpus denominator.
+
 ## Unified per-file source/evidence/relationship register
 ### 1. .github/pull_request_template.md
 - Fixed source: https://github.com/lostlight530/epistemic-pipeline/blob/94a78459cf35eb740461739fd30376abc42bf94f/.github/pull_request_template.md
