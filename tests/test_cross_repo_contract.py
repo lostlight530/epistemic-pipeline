@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import yaml
@@ -16,6 +17,39 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CrossRepositoryContract(unittest.TestCase):
+    def test_claim_transfer_binds_parsed_bytes_during_source_replacement(self):
+        original = json.dumps({
+            "profile": "epistemic-pipeline/claim-verification", "run_id": "original-身份",
+        }, ensure_ascii=False, indent=2).replace("\n", "\r\n").encode("utf-8")
+        replacement = json.dumps({
+            "profile": "epistemic-pipeline/claim-verification", "run_id": "replacement",
+        }).encode("utf-8")
+        expected_digest = "sha256:" + hashlib.sha256(original).hexdigest()
+        replacement_digest = "sha256:" + hashlib.sha256(replacement).hexdigest()
+        real_loads = json.loads
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "source.json"
+            alternate = Path(td) / "replacement.json"
+            for replace_after_parse in (False, True):
+                with self.subTest(replace_after_parse=replace_after_parse):
+                    source.write_bytes(original)
+                    alternate.write_bytes(replacement)
+
+                    def load_then_replace(*args, **kwargs):
+                        parsed = real_loads(*args, **kwargs)
+                        if replace_after_parse:
+                            alternate.replace(source)
+                        return parsed
+
+                    # Inject the replacement after parsing without mocking file I/O.
+                    with patch("core.claim_transfer.json.loads", side_effect=load_then_replace):
+                        result = build_claim_transfer(source)
+                    record = result["source_claim_audit"]
+                    self.assertEqual(record["run_id"], "original-身份")
+                    self.assertEqual(record["file_sha256"], expected_digest)
+                    self.assertNotEqual(record["file_sha256"], replacement_digest)
+                    self.assertEqual(source.read_bytes(), replacement if replace_after_parse else original)
+
     def test_evidence_envelope_references_upstream_artifact_without_acceptance(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
