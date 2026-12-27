@@ -28,17 +28,9 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def _file_sha256(path: str | Path) -> str:
-    candidate = Path(path)
-    digest = hashlib.sha256()
-    with candidate.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return "sha256:" + digest.hexdigest()
-
-
-def _load_json(path: str | Path) -> dict:
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
+def _load_json(path: str | Path) -> tuple[dict, str]:
+    raw = Path(path).read_bytes()
+    data = json.loads(raw.decode("utf-8"))
     if not isinstance(data, dict):
         raise ValueError("claim audit must be a JSON object")
     source_profile = data.get("profile")
@@ -87,7 +79,7 @@ def _load_json(path: str | Path) -> dict:
                 raise ValueError(
                     f"claim audit field 'claims[{index}].conflicts' must be an array of objects when supplied"
                 )
-    return data
+    return data, "sha256:" + hashlib.sha256(raw).hexdigest()
 
 
 def _string_list(value: Any) -> list[str]:
@@ -214,7 +206,7 @@ def build_claim_transfer(
     purpose: Optional[str] = None,
 ) -> dict:
     audit_path = Path(claim_audit_path)
-    audit = _load_json(audit_path)
+    audit, source_sha256 = _load_json(audit_path)
     selected = _select_claims(audit, claim_ids)
 
     return {
@@ -222,7 +214,7 @@ def build_claim_transfer(
         "generated_at": _now(),
         "source_claim_audit": {
             "path": str(audit_path),
-            "file_sha256": _file_sha256(audit_path),
+            "file_sha256": source_sha256,
             "source_profile": audit.get("profile"),
             "run_id": audit.get("run_id"),
             "basis": "runtime-observed-local-bytes",
