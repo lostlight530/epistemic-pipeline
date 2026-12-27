@@ -30,10 +30,23 @@ def _domain_failed(payload: dict) -> bool:
     )
 
 
-def _human(payload: dict, color: bool) -> str:
+def _presentation_label(payload: dict, command: str | None) -> str:
+    """Describe the requested operation without changing the machine result."""
+    if payload.get("status") == "approval_required":
+        return "NEEDS APPROVAL"
+    if _domain_failed(payload):
+        return "CHECK FAILED"
+    return {
+        "list": "CATALOG LISTED",
+        "describe": "TOOL DESCRIBED",
+        "invoke": "EXECUTED",
+        "plan": "PLAN EXECUTED",
+    }.get(command, "RESULT AVAILABLE")
+
+
+def _human(payload: dict, color: bool, command: str | None = None) -> str:
     fail = _domain_failed(payload)
-    label = ("NEEDS APPROVAL" if payload.get("status") == "approval_required"
-             else "CHECK FAILED" if fail else "EXECUTED")
+    label = _presentation_label(payload, command)
     def tint(value: str, code: str) -> str:
         return "\x1b[" + code + "m" + value + "\x1b[0m" if color else value
     lines = [
@@ -48,12 +61,21 @@ def _human(payload: dict, color: bool) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _html_report(payload: dict) -> str:
+def _html_report(payload: dict, command: str | None = None) -> str:
     fail = _domain_failed(payload)
     title = html.escape(str(payload.get("tool") or "Tool catalog"))
     profile = html.escape(str(payload.get("profile", "")))
-    status = ("NEEDS APPROVAL" if payload.get("status") == "approval_required"
-              else "CHECK FAILED" if fail else "EXECUTED")
+    status = _presentation_label(payload, command)
+    if command in ("list", "describe"):
+        scope = "No tool invocation · Registry metadata"
+    elif payload.get("status") == "approval_required":
+        scope = "No tool invocation · Plan awaiting approval"
+    elif command == "invoke":
+        scope = "Tool invocation report"
+    elif command == "plan":
+        scope = "Plan report"
+    else:
+        scope = "Result presentation"
     pretty = html.escape(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
     # No scripts, remote fonts, trackers or unescaped caller content.
     return f"""<!doctype html>
@@ -71,7 +93,7 @@ article{{background:var(--panel);border:1px solid var(--edge);border-radius:16px
 .status{{font-weight:750;padding:15px 24px;border-bottom:1px solid var(--edge);color:var(--good)}}.bad{{color:var(--bad)}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);font:12.5px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;margin:20px;padding:22px;border-radius:10px}}
 footer{{font-size:12px;color:var(--muted);margin-top:22px}}@media(max-width:520px){{pre{{padding:13px;margin:10px}}}}
 </style></head><body><main><header><i aria-hidden="true"></i>RESEARCH TOOLS · LOCAL EVIDENCE</header>
-<h1>{title}</h1><p class="sub">{profile} · Explicit tool execution, not independent research verification</p>
+<h1>{title}</h1><p class="sub">{profile} · {scope}, not independent research verification</p>
 <article aria-label="Tool result"><div class="status {'bad' if fail else ''}">{status}</div>
 <pre role="region" aria-label="Structured JSON result">{pretty}</pre></article>
 <footer>Offline report · no network requests · machine result and domain findings remain distinct</footer>
@@ -183,9 +205,9 @@ def main(argv: list[str] | None = None) -> int:
     elif a.format == "text":
         color = (not a.no_color and not os.environ.get("NO_COLOR")
                  and a.output is None and sys.stdout.isatty())
-        rendered = _human(result, color)
+        rendered = _human(result, color, command=a.command)
     else:
-        rendered = _html_report(result)
+        rendered = _html_report(result, command=a.command)
     if a.output:
         try:
             _write_output(a.output, rendered, protected_inputs=protected_inputs)
