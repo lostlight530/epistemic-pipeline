@@ -4,6 +4,14 @@ This class answers: **what maintenance/governance rule applied, what was inspect
 
 It does **not** define runtime, claim truth, evidence sufficiency, provider identity, or scientific validity merely because a record is newer than an active contract.
 
+## Read by role / 按职责阅读
+
+| Route / 路径 | Existing sections / 现有章节 |
+| --- | --- |
+| Current authorities / 当前权威 | [Current maintenance / governance surfaces](#current-maintenance--governance-surfaces) · [Maintenance-control recovery](#maintenance-control-recovery) |
+| Maintenance boundary / 维护边界 | [Idempotent ownership](#idempotent-ownership) · [Epistemic boundaries](#epistemic-boundaries) |
+| Delivery / 交付 | [Validation and delivery boundary](#validation-and-delivery-boundary) |
+
 ## Current maintenance / governance surfaces
 
 - [`DOCUMENT_STATUS.md`](DOCUMENT_STATUS.md) — current document-governance router
