@@ -85,6 +85,74 @@ class TestToolContract(unittest.TestCase):
             self.assertIn("&lt;script&gt;", malicious)
             self.assertNotIn("\x1b", _human(parsed, color=False))
 
+    def test_read_only_catalog_and_description_labels_preserve_machine_result(self):
+        from html import escape
+        from agent_tools import TOOL_SPECS
+
+        name = list_tool_names()[0]
+        for command, expected, result in (
+            (["list"], "CATALOG LISTED", {"tools": tool_definitions()}),
+            (["describe", name], "TOOL DESCRIBED", TOOL_SPECS[name]),
+        ):
+            with self.subTest(command=command):
+                def run(format_name):
+                    return subprocess.run(
+                        [sys.executable, str(ROOT / "tool_cli.py"), *command,
+                         "--format", format_name, "--no-color"],
+                        text=True, capture_output=True, cwd=ROOT,
+                    )
+
+                machine, terminal, report = (run(fmt) for fmt in ("json", "text", "html"))
+                for proc in (machine, terminal, report):
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                payload = json.loads(machine.stdout)
+                self.assertEqual(payload, {
+                    "profile": PROFILE, "tool": name if command[0] == "describe" else None,
+                    "status": "ok", "result": result, "error": None,
+                    "scientific_validity_claim": False, "remote_provider_called": False,
+                })
+                self.assertEqual(terminal.stdout.splitlines()[1], "│  " + expected)
+                self.assertEqual(json.loads("\n".join(terminal.stdout.splitlines()[5:])), result)
+                self.assertIn(f'>{expected}</div>', report.stdout)
+                self.assertIn("No tool invocation", report.stdout)
+                self.assertIn(escape(json.dumps(payload, ensure_ascii=False, indent=2,
+                                                 sort_keys=True)), report.stdout)
+
+    def test_cli_operation_labels_distinguish_execution_approval_and_failure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tool = "graph_inspect"
+            arguments = {"graph": str(ROOT / "graphs" / "diamond.yaml")}
+            plan = json.dumps({"steps": [{"tool": tool, "arguments": arguments}]})
+            operations = (
+                (["invoke", tool, "--args", json.dumps(arguments)], None, "EXECUTED", 0),
+                (["plan"], plan, "NEEDS APPROVAL", 1),
+                (["plan", "--approve"], plan, "PLAN EXECUTED", 0),
+                (["describe", "unknown_tool_for_display_test"], None, "CHECK FAILED", 1),
+                (["invoke", tool, "--args", '{"unexpected":true}'], None, "CHECK FAILED", 1),
+            )
+            for command, stdin, expected, exit_code in operations:
+                with self.subTest(command=command):
+                    for fmt in ("json", "text", "html"):
+                        proc = subprocess.run(
+                            [sys.executable, str(ROOT / "tool_cli.py"), *command,
+                             "--format", fmt, "--no-color"],
+                            input=stdin, text=True, capture_output=True, cwd=ROOT,
+                        )
+                        self.assertEqual(proc.returncode, exit_code, proc.stdout + proc.stderr)
+                        if fmt == "json":
+                            payload = json.loads(proc.stdout)
+                            self.assertNotIn("command", payload)
+                            self.assertNotIn("presentation_label", payload)
+                            self.assertFalse(payload["scientific_validity_claim"])
+                            if expected == "NEEDS APPROVAL":
+                                self.assertFalse(payload["result"]["executed"])
+                            elif expected == "PLAN EXECUTED":
+                                self.assertTrue(payload["result"]["executed"])
+                        elif fmt == "text":
+                            self.assertEqual(proc.stdout.splitlines()[1], "│  " + expected)
+                        else:
+                            self.assertIn(f'>{expected}</div>', proc.stdout)
+
     def test_cli_invalid_arguments_machine_failure(self):
         name = list_tool_names()[0]
         proc = subprocess.run(
