@@ -53,3 +53,13 @@ A replay illustrates why the separation matters. A resume can preserve the logic
 中文：调用 ID 可以关联同一次调用的观测记录，却不能证明授权通过、工具实际产生外部效果或接收方验收。实时结束事件也可能指向被拦截的调用；普通追踪不暴露 ID 也不能反证从未调用。对写入类主张，应另保留接收方产物版本、摘要或独立回读；缺证保持未知，不把日志当成运行复验
 
 Carry forward the separation of policy continuity (L1), invocation correlation and effect acceptance rather than announcing a field-wide maturity trend. No runtime defect, active-contract drift, month close, Stage synthesis or handoff is established
+
+## December 27 comparison
+
+| Object | Compared boundary | Source-supported contrast and/or negative control | Validation |
+| --- | --- | --- | --- |
+| O-D27-01 | Caller protocol and scoped MCP approval | A known task may require readback after transport loss; no waiting interruption is not no approval. | Source inspection only; no executed acceptance |
+| O-D27-02 | Executor, application authority and cooperative stop | Failed task may leave effect; cancelled provider response excluded before tool execution. | Source inspection only; no executed acceptance |
+| O-D27-03 | Initial guardrail format, pending handoff input, retained history | Acknowledged append does not establish currently retained history; stale repeated-tail negative control. | Source inspection only; no executed acceptance |
+
+Cross-check [specific conditions and longitudinal interpretation](MONTH_2026_12_RECONSTRUCTION.md), [fixed source identities](SOURCE_OBJECT_REGISTER.md#december-27-successor-source-register). No aggregate research-quality score, quantitative performance claim or independent reproduction. Earlier rows are retained as originally scoped.

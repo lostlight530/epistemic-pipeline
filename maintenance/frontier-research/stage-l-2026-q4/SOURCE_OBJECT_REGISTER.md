@@ -31,3 +31,29 @@ The original October register above remains fixed. Selection and identity checks
 | S13 | [W3C PROV-DM Recommendation, 2013-04-30](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Generation) | Historical terminology control: generation and derivation | CONTEXT ONLY; neither a December object nor an evaluation of O12 |
 
 S12/S12a/S12b are one publisher/source family. S13 is independent in origin but comparative in purpose, not corroboration that the SDK produced an effect. Exact cross-run identifier uniqueness, deployed transport behavior and receiver acceptance were not established
+
+## December 27 successor source register
+
+Continuation after the Dec10 original cutoff `2026-12-10T05:48:22Z` UTC; release-list readback `2026-12-27T03:01:23.994Z`–`2026-12-27T03:01:25.529Z` UTC. 3 newly selected version objects, preserving 1 original December objects and the October/November history. No independent runtime or acceptance receipt.
+
+| Object | Release / fixed tag commit | Publication UTC / Shanghai | Evidence lens |
+| --- | --- | --- | --- |
+| O-D27-01 | [openai/openai-agents-python v0.28.0](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0) · Release 488212157 · [bc66eb31a815c818e1b5c22a712114dfd0e725a2](https://github.com/openai/openai-agents-python/commit/bc66eb31a815c818e1b5c22a712114dfd0e725a2) | 2026-12-18T17:02:54Z / 2026-12-19T01:02:54.000+08:00 | S-D27-01; Caller protocol and scoped MCP approval |
+| O-D27-02 | [openai/openai-agents-python v0.29.0](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0) · Release 491866448 · [853434bcd78ca542363ead8504d20cd56a49d011](https://github.com/openai/openai-agents-python/commit/853434bcd78ca542363ead8504d20cd56a49d011) | 2026-12-21T21:11:58Z / 2026-12-22T05:11:58.000+08:00 | S-D27-02; Executor, application authority and cooperative stop |
+| O-D27-03 | [openai/openai-agents-python v0.30.0](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0) · Release 495829329 · [46167fb392dda864984e2097f4157a9cef588588](https://github.com/openai/openai-agents-python/commit/46167fb392dda864984e2097f4157a9cef588588) | 2026-12-24T08:30:07Z / 2026-12-24T16:30:07.000+08:00 | S-D27-03; Initial guardrail format, pending handoff input, retained history |
+
+### Constituent source checks (not additional release objects)
+
+- S-D27-01: [official release detail](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0) and resolved tag, Caller protocol and scoped MCP approval. A known task may require readback after transport loss; no waiting interruption is not no approval.
+  - S-D27-01-6725: [change 6725 files](https://github.com/openai/openai-agents-python/pull/6725/files), [merge object](https://github.com/openai/openai-agents-python/commit/80deee41e4bd6c40b640707853f8197756b584bb), merged 2026-12-15T08:15:13Z; merge-to-tag compare ahead with behind=0 (ancestor).
+  - S-D27-01-6660: [change 6660 files](https://github.com/openai/openai-agents-python/pull/6660/files), [merge object](https://github.com/openai/openai-agents-python/commit/fdbea736417c32765b7f1b2befbee27602206f15), merged 2026-12-11T07:18:15Z; merge-to-tag compare ahead with behind=0 (ancestor).
+- S-D27-02: [official release detail](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0) and resolved tag, Executor, application authority and cooperative stop. Failed task may leave effect; cancelled provider response excluded before tool execution.
+  - S-D27-02-6670: [change 6670 files](https://github.com/openai/openai-agents-python/pull/6670/files), [merge object](https://github.com/openai/openai-agents-python/commit/838fd6d3b7f1c8b0b27c40284f9a816235376d15), merged 2026-12-19T00:43:42Z; merge-to-tag compare ahead with behind=0 (ancestor).
+  - S-D27-02-6778: [change 6778 files](https://github.com/openai/openai-agents-python/pull/6778/files), [merge object](https://github.com/openai/openai-agents-python/commit/efd5a2db80cca05c4f45d4bc4cc2ec17f5d2e536), merged 2026-12-18T23:41:18Z; merge-to-tag compare ahead with behind=0 (ancestor).
+  - S-D27-02-6864: [change 6864 files](https://github.com/openai/openai-agents-python/pull/6864/files), [merge object](https://github.com/openai/openai-agents-python/commit/d88bdeb6aaff29326ecc743c104199eaca17ed88), merged 2026-12-21T04:32:22Z; merge-to-tag compare ahead with behind=0 (ancestor).
+- S-D27-03: [official release detail](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0) and resolved tag, Initial guardrail format, pending handoff input, retained history. Acknowledged append does not establish currently retained history; stale repeated-tail negative control.
+  - S-D27-03-6951: [change 6951 files](https://github.com/openai/openai-agents-python/pull/6951/files), [merge object](https://github.com/openai/openai-agents-python/commit/f16f5328aadb459f1fd03df1be0de27b519a5277), merged 2026-12-22T22:06:59Z; merge-to-tag compare ahead with behind=0 (ancestor).
+  - S-D27-03-6962: [change 6962 files](https://github.com/openai/openai-agents-python/pull/6962/files), [merge object](https://github.com/openai/openai-agents-python/commit/f8bbbe995099c9ec0f2238d48a6053f3758345f2), merged 2026-12-22T22:47:43Z; merge-to-tag compare ahead with behind=0 (ancestor).
+  - S-D27-03-6984: [change 6984 files](https://github.com/openai/openai-agents-python/pull/6984/files), [merge object](https://github.com/openai/openai-agents-python/commit/74e6551db5c1575f403327e94558f47721b8ccb9), merged 2026-12-24T07:20:41Z; merge-to-tag compare ahead with behind=0 (ancestor).
+
+[December month-to-date analysis](MONTH_2026_12_RECONSTRUCTION.md) separates the predecessor and successor periods, directly observed source identity, source statement, counterexample interpretation and unperformed runtime checks. No source is made independent merely by multiple related URLs.
