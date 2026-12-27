@@ -1,5 +1,10 @@
 # Longitudinal Frontier Index
 
+## December 27 successor research route / 十二月迄今
+
+[December MTD record](stage-l-2026-q4/MONTH_2026_12_RECONSTRUCTION.md) links the existing November and October cross-year research to a source-bounded successor with 3 newly selected version objects. [Sources](stage-l-2026-q4/SOURCE_OBJECT_REGISTER.md#december-27-successor-source-register) · [chart](stage-l-2026-q4/EVIDENCE_CHART.md#december-27-comparison) · [review](stage-l-2026-q4/RESEARCH_REVIEW.md#december-27-documentary-self-review). The current route is open and independent of the original October selected-source cutoff. No historical index row, prior research synthesis, monthly final or scientific execution status is changed.
+
+
 ## Identity
 
 - **Repository:** `lostlight530/epistemic-pipeline`
