@@ -234,21 +234,10 @@ Before selection and coverage calculation, the source validator additionally che
 
 When supplied, `claim_origin_ambiguous` and `claim_identity_ambiguous` must be JSON booleans. Omitted flags retain the previous default; explicit null or non-boolean values fail instead of being coerced. This prevents malformed declarations from disappearing or changing meaning during transfer. The check does not infer missing evidence, adjudicate ambiguity, validate a hash's truth, or establish scientific acceptance.
 
-## Record multiplicity and selection denominator / 选择集合、来源记录与覆盖分母
+## Selected records and denominator / 选择记录与分母
 
-The selection argument identifies a membership set, not ordered output positions. In [`core/claim_transfer.py`](../../core/claim_transfer.py), `_load_json` validates the full claim array, then `_select_claims` trims and deduplicates requested IDs into a set and traverses source records in source order. Every matching row is retained. Duplicate requested IDs do not multiply output; duplicate IDs present in the source array do not collapse into one record
+[`core/claim_transfer.py`](../../core/claim_transfer.py) validates supplied source claim records in `_load_json` before applying `_select_claims`. The selection converts supplied IDs to a trimmed set, then traverses the source claim array in its original order. Repeated requested IDs are deduplicated; matching source records are appended individually, including multiple rows with the same ID. Missing requested IDs or explicitly empty selections raise `ValueError`; omitted selection uses all valid source rows
 
-Coverage denominator is `len(selected)`, not unique IDs. For matching rows B, A, B, requesting `['B','A','B']` returns three records in source order. If only the first B has evidence and only the second B has its identity-ambiguity flag set, the evidence-reference and identity-ambiguity ratios are each 1/3, not 1/2. The selector preserves supplied ambiguity flags; duplicate rows do not cause it to infer new flags
+`_coverage` divides evidence-reference, origin-ambiguity and identity-ambiguity counts by `len(selected)`, returning null ratios when it is zero. The ambiguity fields are copied from source declarations, not derived from duplicate ID rows. The result is record-level coverage, not a unique proposition count or verified ambiguity adjudication
 
-| Input | Outcome | Interpretation |
-| --- | --- | --- |
-| Omitted selection, no declared claims | Zero selected; ratios null | No claims declared, not 0% validity |
-| Explicit empty selection | `ValueError` | No silent fallback to all claims |
-| Repeated requested IDs | Membership set; source rows retained in source order | No multiplicative output from repeated request IDs |
-| Malformed unselected claim | Source validation fails before selection | Selection cannot make malformed source valid by omission |
-
-**Controlled boundary check — 2026-12-30:** the pinned source ran in CPython 3.12.16 with deterministic JSON bytes supplied via mocked local reads. Eight assertions confirmed source order, reference deduplication, record count and denominators, null ratio, explicit-empty rejection and fail-closed validation of an unselected malformed row. No model call, producer run, claim adjudication or independent reproduction was performed
-
-**中文｜解释与复核**：选择参数是去重后的标识集合，不是重排指令；源数组按原顺序遍历，重复 claim ID 若在源端存在，仍可形成多条被传递记录；覆盖率以实际选中记录数量为分母，不是唯一标识数量；当没有声明的记录时，比率为 null，不能解释为质量零分；显式空选择报错，未选择的畸形记录也不能跳过源结构检查
-
-下游如需唯一命题数量，应首先定义命题身份、来源组、记录哈希与消歧规则，再另行计算，不应擅自替换本合同分母或据此推出事实真值、概率或冲突已解决
+原始 claim 数组在选择前先整体校验；请求 ID 经去重和去除首尾空白后作为成员集合，按源数组顺序保留每条匹配记录，显式空选择或缺失请求 ID 报错；覆盖分母是实际被选记录数，零记录时比率为 null；歧义字段继承来源声明而非由重复记录推断，不能将记录覆盖换算为独立命题的数量或判定歧义已解决
