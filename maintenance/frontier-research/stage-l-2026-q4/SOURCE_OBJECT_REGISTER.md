@@ -57,3 +57,21 @@ Continuation after the Dec10 original cutoff `2026-12-10T05:48:22Z` UTC; release
   - S-D27-03-6984: [change 6984 files](https://github.com/openai/openai-agents-python/pull/6984/files), [merge object](https://github.com/openai/openai-agents-python/commit/74e6551db5c1575f403327e94558f47721b8ccb9), merged 2026-12-24T07:20:41Z; merge-to-tag compare ahead with behind=0 (ancestor).
 
 [December month-to-date analysis](MONTH_2026_12_RECONSTRUCTION.md) separates the predecessor and successor periods, directly observed source identity, source statement, counterexample interpretation and unperformed runtime checks. No source is made independent merely by multiple related URLs.
+
+
+## L2 tagged-source readback
+
+Readback 2026-12-29 UTC / December 30 Shanghai; original selected-release cutoff stays `2026-12-27T03:01:25.529Z`. Four stable release IDs and exact tag commits remain as above. Six constituent-to-tag comparisons returned `ahead`, `behind=0`; the corresponding merge bases equal the constituent SHA. Ahead counts (respectively S12a, S12b, S-D27-01-6725, S-D27-02-6670, S-D27-02-6864, S-D27-03-6984) were 37, 32, 27, 51, 31, 2. This is only ancestry evidence. Because a later commit may change a constituent file, the selected tagged paths below were separately read. No new source object is registered. All remain one SDK source family, not independent reproductions.
+
+| Existing object | Tagged source path (fixed link) | Observed blob SHA |
+| --- | --- | --- |
+| O12 | [`src/agents/realtime/events.py`](https://github.com/openai/openai-agents-python/blob/3da5edaaaf56f0725f5f7f9eb8a87ccd9b99766f/src/agents/realtime/events.py) | `176cd6aeec2c9843015b0351f76875df44455c73` |
+| O12 | [`tests/realtime/test_session_approvals.py`](https://github.com/openai/openai-agents-python/blob/3da5edaaaf56f0725f5f7f9eb8a87ccd9b99766f/tests/realtime/test_session_approvals.py) | `8f54a905b9a954e059dc28a7d43a452a8e96a46b` |
+| O12 | [`src/agents/tracing/processor_interface.py`](https://github.com/openai/openai-agents-python/blob/3da5edaaaf56f0725f5f7f9eb8a87ccd9b99766f/src/agents/tracing/processor_interface.py) | `084ed0aa6e358dbdf9b36de0265503cc2beacc60` |
+| O-D27-01 | [`examples/a2a/client/reconcile.py`](https://github.com/openai/openai-agents-python/blob/bc66eb31a815c818e1b5c22a712114dfd0e725a2/examples/a2a/client/reconcile.py) | `cb78160afbf511dd3f4bd0efdf5794c36577fc38` |
+| O-D27-02 | [`examples/a2a/after_approval.py`](https://github.com/openai/openai-agents-python/blob/853434bcd78ca542363ead8504d20cd56a49d011/examples/a2a/after_approval.py) | `867061217c7ee64f49e9fa886a528aba370f49db` |
+| O-D27-02 | [`src/agents/models/openai_responses.py`](https://github.com/openai/openai-agents-python/blob/853434bcd78ca542363ead8504d20cd56a49d011/src/agents/models/openai_responses.py) | `058cbbe246e1e3a37d74002dc578a1bda518489f` |
+| O-D27-03 | [`tests/memory/test_openai_responses_compaction_session.py`](https://github.com/openai/openai-agents-python/blob/46167fb392dda864984e2097f4157a9cef588588/tests/memory/test_openai_responses_compaction_session.py) | `0756eab75b51c9df662f3053082205b66433b196` |
+| O-D27-03 | [`src/agents/memory/openai_responses_compaction_session.py`](https://github.com/openai/openai-agents-python/blob/46167fb392dda864984e2097f4157a9cef588588/src/agents/memory/openai_responses_compaction_session.py) | `f77985e2be7986bea1a8b01fcce78cc38f2e9387` |
+
+These exact source reads support the [L2 predicate comparison](L2_DECEMBER_AUTHORITY_EFFECT_AND_RETAINED_STATE.md); source test assertions and demonstration code are not execution receipts. The original October and December records remain historical observations with their own access times.

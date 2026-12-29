@@ -63,3 +63,8 @@ Carry forward the separation of policy continuity (L1), invocation correlation a
 | O-D27-03 | Initial guardrail format, pending handoff input, retained history | Acknowledged append does not establish currently retained history; stale repeated-tail negative control. | Source inspection only; no executed acceptance |
 
 Cross-check [specific conditions and longitudinal interpretation](MONTH_2026_12_RECONSTRUCTION.md), [fixed source identities](SOURCE_OBJECT_REGISTER.md#december-27-successor-source-register). No aggregate research-quality score, quantitative performance claim or independent reproduction. Earlier rows are retained as originally scoped.
+
+
+## L2 relation-level comparison
+
+The [L2 Part](L2_DECEMBER_AUTHORITY_EFFECT_AND_RETAINED_STATE.md) adds a derived comparison of five source-defined counterexamples over the same four objects, not five new experiments. The comparison separates call correlation, scoped authority, before-dispatch terminal status, receiver-side effect after transport failure, and retained history at a later read. It explains why an evidence envelope can preserve an uncertain claim without approving it. No quantitative aggregate quality score, new source event, or external runner result is implied. Source IDs and source-family counts remain unchanged.
