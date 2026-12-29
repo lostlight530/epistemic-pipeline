@@ -45,21 +45,23 @@ Chronological process tracing of the 2024 and 2025 annual syntheses, the October
 
 ## 5. Turning points / phase transitions
 
-- **2024** A–D move from a score inside an evidence envelope to benchmark revision, evaluator identity/configuration, freshness/difficulty, reference uncertainty and split boundaries. The observation target is still largely a measurement with a defined task and evaluator.
-- **2025** E–H shift the research question toward task sufficiency and task-state provenance. HLE, SWE-Lancer and QuestBench illustrate distinct tasks in E; F adds PaperBench/Terminal-Bench/τ²-Bench execution or actor-state dependencies; G adds adversarial policy, execution plans and partial observability; H adds trajectory evaluation, dynamic cost/blocking and toolset context. One final score cannot reconstruct a trajectory's valid decision-time inputs.
-- **2026 I–K** The historical selected release studies make the execution environment/opportunity more explicit: authority state and resume/rejection records; input guardrails and workspace/compaction; programmatic calling policy, protocol revision and replay redaction. They document selected technical objects and do not quantify improvement.
-- **L partial** October and December source studies put the distinction into especially observable boundary cases: an end event may be correlated with rejection; a remote response can be lost after processing; a failed task may retain an application effect in a source-defined example; a prior append receipt may not describe the actually retained history. November's local source comparisons also distinguish claim-ID multiplicity, provenance and transfer-preserved conflict. All are bounded documentary examples, not demonstrated field-wide outcomes.
+These are comparisons of research questions in the retained studies, not a history of industry performance.
+
+- **2024:** The [annual synthesis](LONGITUDINAL_SYNTHESIS_2024.md) identifies measurement object, vintage, reference/judge/configuration and uncertainty as boundaries. An example from [Stage A1](../stage-a-2024-q1/A1_BENCHMARK_EVIDENCE_ENVELOPES.md), [RAGTruth](https://arxiv.org/abs/2401.00396), describes word-level manual annotations of generated answers relative to retrieved source content. The authors' corpus is an empirical object; its annotations do not make every retrieved reference sufficient evidence for a proposition.
+- **2025:** [Stage E3](../stage-e-2025-q1/E3_QUESTBENCH_UNDERSPECIFICATION_AND_INFORMATION_ACQUISITION.md) studies an underspecified task and information-acquisition state; [Stage H1 / TRAJECT-Bench](../stage-h-2025-q4/H1_TRAJECT_BENCH_TRAJECTORY_CORRECTNESS.md) separates trajectory questions from final outcome, while [H2 / CostBench](../stage-h-2025-q4/H2_COSTBENCH_DYNAMIC_COST_AND_REPLANNING_STATE.md) and [H3 / MCPAgentBench](../stage-h-2025-q4/H3_MCPAGENTBENCH_TOOLSET_ENVIRONMENT_AND_EFFICIENCY.md) concern evolving cost/blocking and available toolsets. These distinct benchmark designs are not empirical replications of RAGTruth or each other.
+- **2026 I–K:** The SDK [v0.8.0](https://github.com/openai/openai-agents-python/releases/tag/v0.8.0), [v0.17.6](https://github.com/openai/openai-agents-python/releases/tag/v0.17.6) and [v0.22.3](https://github.com/openai/openai-agents-python/releases/tag/v0.22.3) release notes separately report approval/resume, an input guardrail before approval, and conditional approval checks against validated input. [MCP 2026-07-28](https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28) is a separate normative version object, not proof of server implementation.
+- **L partial:** [December MTD](../stage-l-2026-q4/MONTH_2026_12_RECONSTRUCTION.md) compares a Realtime rejection event, a separate Runner tracing callback, a simulated cancellation reply loss, a scripted local reservation dictionary write before an exception, a non-streaming cancelled-provider check, and a mocked shorter retained-history read. [November context](../stage-l-2026-q4/MONTH_2026_11_RECONSTRUCTION.md) separately discusses local claim-ID multiplicity and preserved conflicts. These are code/documentary sources and fixture designs, not newly observed real user/receiver outcomes.
 
 ## 6. Persistent structures
 
-At each vintage a prior observation supports at most a scoped claim, not evidence for a new call or interpretive context. A benchmark result cannot establish the equivalent result on a later version; a correct task outcome cannot establish the observed action history; a valid action request cannot establish permission or an external effect; a historical receipt cannot by itself prove current retained state. These are distinct failures of inheritance connected by the same need to preserve object, scope, relation and time.
+The cross-year comparison concerns the **object and context needed to interpret an observation**. RAGTruth's retrieved content and annotations delimit a measurement; TRAJECT-Bench's trajectory dimensions delimit an evaluation; the Realtime event and A2A source examples delimit particular local observations. They are not successive stages of one experimental pipeline. The non-inheritance analogy is analytical: do not replace source/annotation scope with an unrelated score, tool availability with an observed action, or a locally visible status with evidence of a different receiving object's state.
 
 ## 7. Emergence, maturation, decline and reversal
 
 | Theme | Earlier treatment | Later treatment | Validation state | Reversal or limit |
 | --- | --- | --- | --- | --- |
 | Version identity | 2024 benchmark and revision comparability | 2025 toolset/trajectory, 2026 protocol and release/source identities | documentary selected sources | versioned object changes are not a repeat of one evaluator |
-| Control | 2024 judge and reference authority | 2025 actors/policies, 2026 approvals and validated inputs | different sources, no common execution | approved action may fail or leave an effect |
+| Control | 2024 judge and reference authority | 2025 actors/policies, 2026 approvals and validated inputs | different sources, no common execution | scripted approved callback can mutate a local dictionary before failing |
 | Temporal state | 2024 dataset/correction timestamps | 2025 dynamic environment, 2026 persistence/resume/replay and partial L retention | source-bounded | later visibility is not past availability |
 | Evidence sufficiency | 2024 uncertainty/conflict | 2025 process evidence, 2026 explicit transfer/receiver distinction | no independent cross-year validation | more visible evidence does not make stronger claims automatically valid |
 
@@ -71,7 +73,7 @@ A–H describe heterogeneous benchmark/research object classes and their scope-b
 
 ## 9. Contradictions across time
 
-Different measurement objects and conditions can make results incomparable without making one false. The earlier October 19 bridge legitimately marked November and December future; the later recorded monthly evidence changes the current route only. Some source-defined 2026 counterexamples contradict a general inference from terminal success/failure to observed business effect. No documented disagreement frequency or real-world replication rate exists across these sources, and no later data is backdated to earlier observations.
+Different measurement objects and conditions can make results incomparable without making one false. The earlier October 19 bridge legitimately marked November and December future; the later recorded monthly evidence changes the current route only. A scoped 2026 source-defined A2A example contradicts the implication that a failed task necessarily means no local mutation; it does not establish real business effect. No documented disagreement frequency or real-world replication rate exists across these sources, and no later data is backdated to earlier observations.
 
 ## 10. Negative-space evolution
 
@@ -93,7 +95,7 @@ Common needs are exact object identity, differential observation scope, conflict
 
 ### Persistent deliberate divergence
 
-The current repository distinguishes assertion basis, coverage and claim transfer, preserving uncertainty. Its local reference interfaces are not generalized benchmark adjudicators, agent permission services or receiver-effect verification infrastructure. The repository's independent research tracks may use external evidence without inheriting external science or runtime guarantees.
+The current [`core/claim_transfer.py`](https://github.com/lostlight530/epistemic-pipeline/blob/ce257a8de9d039a2fddbfc5f01f0b75eb859cebf/core/claim_transfer.py#L124-L154) copies named claim IDs, origin/digest sets, evidence references, ambiguity and conflicts while explicitly preventing inherited evidence sufficiency; coverage counts do not adjudicate them. Its local reference interfaces are not generalized benchmark adjudicators, agent permission services or receiver-effect verification infrastructure. The repository's independent research tracks may use external evidence without inheriting external science or runtime guarantees.
 
 ### Newly exposed candidate gaps
 
@@ -101,7 +103,7 @@ For a later authorized study, compare three conditions with a common claim-trans
 
 ### Historical similarities that do not establish influence
 
-The progression from measurement identity to process context to execution custody is an analytic comparison of selected record families; it does not prove that the earlier studies caused later SDK implementations or that this repository implemented those upstream mechanisms.
+The comparison of measurement identity, process context and execution/observation state relates selected record families; it does not prove that the earlier studies caused later SDK implementations or that this repository implemented those upstream mechanisms.
 
 ## 13. Repository hard boundaries
 
@@ -125,7 +127,7 @@ Source annual and Stage documents retain their individually stated reviews. This
 
 ## 18. Longitudinal conclusion
 
-The defensible relationship across the selected 2024–2026 evidence is that claim support needs distinct boundaries: measurement identity, action and observation context, and the provenance of execution/retained state versus actual effect and acceptance. These questions reinforce one another without forming a single validation procedure or evidence hierarchy based on time. The 2026 partial context sharpens the counterexamples to inference inheritance but does not close Stage L, the year, or this research agenda.
+The retained 2024 measurement, 2025 trajectory research and 2026 release-source examples each identify a different bounded observation. Their comparison supports keeping the relevant object and observation context explicit when evidence is transferred rather than replacing them with one status or score. These questions reinforce one another without forming a single validation procedure or evidence hierarchy based on time. The 2026 partial context sharpens the counterexamples to inference inheritance but does not close Stage L, the year, or this research agenda.
 
 中文：三年对照只能在可比较的证据要求上形成研究连续性，不能把不同评测、不同任务和后来不同版本软件放进同一个成绩序列；研究对象和证据范围可以更加明确，却不自动提高旧证据等级，也不代表任何真实运行或研究发现已获独立验收
 
