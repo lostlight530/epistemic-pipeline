@@ -233,3 +233,22 @@ This is shape preservation, **not** a claim-truth, score-calibration, evidence-s
 Before selection and coverage calculation, the source validator additionally checks the reference and identity collections `origin_state_ids`, `claim_record_sha256s`, `source_refs`, `evidence_refs` and `evidence_relations`. Omitted/null collections remain allowed; supplied non-null collections must be arrays of nonempty strings. The existing string trimming and deduplication of valid lists remains unchanged.
 
 When supplied, `claim_origin_ambiguous` and `claim_identity_ambiguous` must be JSON booleans. Omitted flags retain the previous default; explicit null or non-boolean values fail instead of being coerced. This prevents malformed declarations from disappearing or changing meaning during transfer. The check does not infer missing evidence, adjudicate ambiguity, validate a hash's truth, or establish scientific acceptance.
+
+## Record multiplicity and selection denominator / 选择集合、来源记录与覆盖分母
+
+The selection argument identifies a membership set, not ordered output positions. In [`core/claim_transfer.py`](../../core/claim_transfer.py), `_load_json` validates the full claim array, then `_select_claims` trims and deduplicates requested IDs into a set and traverses source records in source order. Every matching row is retained. Duplicate requested IDs do not multiply output; duplicate IDs present in the source array do not collapse into one record
+
+Coverage denominator is `len(selected)`, not unique IDs. For matching rows B, A, B, requesting `['B','A','B']` returns three records in source order. If only the first B has evidence and only the second B has its identity-ambiguity flag set, the evidence-reference and identity-ambiguity ratios are each 1/3, not 1/2. The selector preserves supplied ambiguity flags; duplicate rows do not cause it to infer new flags
+
+| Input | Outcome | Interpretation |
+| --- | --- | --- |
+| Omitted selection, no declared claims | Zero selected; ratios null | No claims declared, not 0% validity |
+| Explicit empty selection | `ValueError` | No silent fallback to all claims |
+| Repeated requested IDs | Membership set; source rows retained in source order | No multiplicative output from repeated request IDs |
+| Malformed unselected claim | Source validation fails before selection | Selection cannot make malformed source valid by omission |
+
+**Controlled boundary check — 2026-12-30:** the pinned source ran in CPython 3.12.16 with deterministic JSON bytes supplied via mocked local reads. Eight assertions confirmed source order, reference deduplication, record count and denominators, null ratio, explicit-empty rejection and fail-closed validation of an unselected malformed row. No model call, producer run, claim adjudication or independent reproduction was performed
+
+**中文｜解释与复核**：选择参数是去重后的标识集合，不是重排指令；源数组按原顺序遍历，重复 claim ID 若在源端存在，仍可形成多条被传递记录；覆盖率以实际选中记录数量为分母，不是唯一标识数量；当没有声明的记录时，比率为 null，不能解释为质量零分；显式空选择报错，未选择的畸形记录也不能跳过源结构检查
+
+下游如需唯一命题数量，应首先定义命题身份、来源组、记录哈希与消歧规则，再另行计算，不应擅自替换本合同分母或据此推出事实真值、概率或冲突已解决
