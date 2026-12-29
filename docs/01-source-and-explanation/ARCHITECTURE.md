@@ -172,6 +172,23 @@ score change != Bayesian update
 
 Checkpoint graph identity protects bounded resume from mismatched graph definitions. It cannot guarantee deterministic replay of external providers/tools
 
+### Chain integrity, completeness and resume
+
+[`RunTracer.verify_chain`](../../core/run_tracer.py) starts from the project `GENESIS` marker and checks previous-record linkage and the SHA-256 of canonical JSON without its stored `hash` field. It verifies the records actually present, not an independently expected sequence length, externally anchored final digest or completed workflow. A valid retained prefix may therefore remain internally consistent even when a separately known terminal event is absent
+
+[`StateMachineEngine._load_checkpoint`](../../core/engine.py) checks the checkpoint's graph digest and graph ID against the loaded graph, rejects a missing or unequal graph digest, and returns recorded successful-result entries for reuse. That is a separate recovery object from the chronological trace: a trace-chain check is not a checkpoint check, matching graph identity is not external-effect reconciliation, and successful retained results do not reconstruct missing external tool receipts
+
+| Question | Appropriate evidence | Not implied |
+| --- | --- | --- |
+| Are retained trace records internally linked? | Current JSONL chain verification | Complete history or independent externally anchored chronology |
+| Did the expected terminal event occur? | Expected event set/count and terminal record or independently preserved receipt | Any merely valid prefix |
+| Do recorded results match the loaded recovery graph? | Checkpoint graph ID and digest, successful recorded entries | Original model/tool execution reproduced |
+| May a resumed action be repeated safely? | Current permission, authoritative effect status, operation identities | Successful checkpoint reuse |
+
+**Controlled check, 2026-12-30:** four assertions against the pinned trace verifier under CPython 3.12.16 with mocked JSONL reads confirmed that a fully linked two-record sequence and its intact one-record prefix both verify, while a missing initial record or modified terminal record fails. This is not an observed truncation incident, provider run, checkpoint restart, tamper-proof external log or independent reproduction
+
+**中文｜边界解释**：Trace 的完整性判断针对当前保留的记录链路，而非完整任务历史；若没有独立预期长度或末端摘要，合法前缀不能证明终态存在；Checkpoint 的图身份核验与成功结果重用是另一机制，不能代替原始轨迹、外部效果核验与权限重新确认；本次受控断言只验证链条行为，未运行模型、外部工具或检查点重启
+
 ## PROV-aligned lineage
 
 `core/provenance.py` emits payload-minimizing project JSON using PROV concepts. It is not PROV-O RDF serialization or complete standards conformance
