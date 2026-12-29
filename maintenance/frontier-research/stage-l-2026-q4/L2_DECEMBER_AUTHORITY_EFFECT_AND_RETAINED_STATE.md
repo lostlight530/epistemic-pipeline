@@ -24,7 +24,7 @@ The December reconstruction asks what changed in selected releases. This Part as
 
 ## 2. Scope and unit of analysis
 
-Four existing Stage L selected stable version objects, O12 and O-D27-01/02/03, remain the denominator. A constituent commit, distinct source file, declared test case, release-body statement, or another view of the same release is not another object or another independent experiment. The unit of the comparison is a *predicate–observation pairing* attached to one existing version object, not a count of real-world successful invocations.
+Four existing Stage L selected stable version objects, O12 and O-D27-01/02/03, delimit the source set; no statistical denominator is defined. A constituent commit, distinct source file, declared test case, release-body statement, or another view of the same release is not another object or another independent experiment. The unit of the comparison is a *predicate–observation pairing* attached to one existing version object, not a count of real-world successful invocations.
 
 ## 3. Eligibility and selection criteria
 
@@ -45,13 +45,13 @@ Four existing Stage L selected stable version objects, O12 and O-D27-01/02/03, r
 
 ## 4. Discovery/search method actually executed
 
-The existing [December chronology](MONTH_2026_12_RECONSTRUCTION.md) and [register](SOURCE_OBJECT_REGISTER.md#december-27-successor-source-register) supplied fixed candidates. This Part separately retrieved release records, tag refs, six constituent commit diffs, six commit-to-tag compare responses, and eight tagged source files via public GitHub's API. It did not run a new discovery census.
+The existing [December chronology](MONTH_2026_12_RECONSTRUCTION.md) and [register](SOURCE_OBJECT_REGISTER.md#december-27-successor-source-register) supplied fixed candidates. This Part separately retrieved release records, tag refs, six constituent commit diffs, six commit-to-tag compare responses, and eight tagged source files; a subsequent documentary check reread those eight exact blobs and added the tagged cancelled-response test as a ninth file via public GitHub's API. It did not run a new discovery census.
 
 | ID | Surface | Exact navigation | Executed at | Filters/limits | Coverage/reproducibility limitation |
 | --- | --- | --- | --- | --- | --- |
 | QL2-01 | GitHub release and tag | `GET /repos/openai/openai-agents-python/releases/tags/{tag}` and `/git/ref/tags/{tag}` | 2026-12-29 UTC / Dec 30 Shanghai | v0.27.0–v0.30.0 only | known-source readback; metadata can be mutable |
 | QL2-02 | GitHub commit / comparison | `GET /repos/openai/openai-agents-python/commits/{sha}` and `/compare/{commit}...{resolved_tag_sha}?per_page=1` | same readback | six selected constituent commits; ancestry counters, not full compare-files enumeration | ancestry alone does not establish unchanged later files |
-| QL2-03 | Tagged source files | file contents at exact resolved tag commits, retained blob SHA and path in the register | same readback | eight selected source/test/example paths | source inspection, not execution or independent reproduction |
+| QL2-03 | Tagged source files | file contents at exact resolved tag commits, retained blob SHA and path in the register | same readback | eight originally selected source/test/example paths plus one tagged test in the subsequent check | source inspection, not execution or independent reproduction |
 | QL2-04 | Repository-native comparator | fixed `ce257a8de9d039a2fddbfc5f01f0b75eb859cebf` `core/claim_transfer.py`, `core/evidence_envelope.py`, named active claim contracts | same readback | documentary/source comparison only | no local runtime/contract audit or adoption claim |
 
 ## 5. Research-object and source selection
@@ -66,41 +66,44 @@ The existing [December chronology](MONTH_2026_12_RECONSTRUCTION.md) and [registe
 
 ## 6. Source authority and provenance
 
-The existing [Source/Object Register](SOURCE_OBJECT_REGISTER.md) owns all four release identities; the [L2 tagged-source readback](SOURCE_OBJECT_REGISTER.md#l2-tagged-source-readback) records re-read blobs and ancestry. Release publication dates and stable (non-draft/non-prerelease) tags were re-read: v0.27.0 `2026-12-09T18:22:19Z`, v0.28.0 `2026-12-18T17:02:54Z`, v0.29.0 `2026-12-21T21:11:58Z`, v0.30.0 `2026-12-24T08:30:07Z`. Every selected constituent has the resolved tag ahead with behind=0. This is one publishing/source family. The eight source blobs allow revision-specific source claims; no test pass or deployment follows from reading a test file.
+The existing [Source/Object Register](SOURCE_OBJECT_REGISTER.md) owns all four release identities; the [L2 tagged-source readback](SOURCE_OBJECT_REGISTER.md#l2-tagged-source-readback) records re-read blobs and ancestry. Release publication dates and stable (non-draft/non-prerelease) tags were re-read: v0.27.0 `2026-12-09T18:22:19Z`, v0.28.0 `2026-12-18T17:02:54Z`, v0.29.0 `2026-12-21T21:11:58Z`, v0.30.0 `2026-12-24T08:30:07Z`. Every selected constituent has the resolved tag ahead with behind=0. This is one publishing/source family. The eight original source blob IDs matched on re-read; the additional tagged test is linked below. These allow revision-specific source claims; no test pass or deployment follows from reading a test file.
 
 ## 7. Evidence extraction / charting
 
-The existing [December chart](EVIDENCE_CHART.md#december-27-comparison) owns the per-release extraction. The comparison below adds a distinct derived observation-relation axis.
+| Existing object / source | Narrow source behavior | Limitation |
+| --- | --- | --- |
+| O12 / S12a | Realtime guardrail rejection test expects `RealtimeToolEnd.call_id` despite `executed=False`; event-base attribute lies outside dataclass fields | This is a Realtime event test assertion, not a runner trace or actual invocation receipt |
+| O12 / S12b | Runner function-tool tracing exposes the ID only to an opt-in processor callback; after approval another span can carry the same ID | Distinct tracing channel from Realtime; shared span/export does not gain the ID automatically |
+| O-D27-01 / #6725 | Cancellation-response hook deliberately raises a read error; example refreshes original task if outcome is unknown | Designed demo, not verified external effect |
+| O-D27-02 / #6670 | Scripted reservation writes an application-owned dictionary, raises, expects task FAILED, then reads dictionary | Source fixture, not production business outcome |
+| O-D27-02 / #6864 | Non-streaming provider response with outer cancelled status raises before conversion, regardless of included function-call item status in the tagged mocked test | One inspected path; not a universal cancellation guarantee |
+| O-D27-03 / #6984 | Mocked stale repeated-item read prevents forced compaction; subsequent read of both acknowledged items allows mocked compaction | Does not prove real store data loss or retention; a shorter suffix may be provisional in other branches |
 
-| Case | Object / sources | Predicate directly supported by the source | Over-broad predicate rejected by the example/interface | Evidence class and independence |
-| --- | --- | --- | --- | --- |
-| P1 | O12 / S12a, S12b | call identity can appear in a rejected end event; a shared projection may omit it | terminal marker proves dispatch; absent exported ID proves no invocation | inspected tagged source and test assertion / same origin |
-| P2 | O-D27-01 / S-D27-01-6725 | example reconciles a known task when cancellation response is lost | transport failure proves remote non-execution | inspected demonstration / same origin |
-| P3 | O-D27-02 / S-D27-02-6670 | example preserves order-side write before a raised error | failed task proves no business effect | inspected demonstration / same origin |
-| P4 | O-D27-02 / S-D27-02-6864 | non-streaming provider terminal status is checked before conversion | returned tool-call item proves dispatch | inspected source / same origin |
-| P5 | O-D27-03 / S-D27-03-6984 | shorter repeated tail can fail the pending-append confirmation; compaction skipped pending readback | acknowledged append proves current retention | inspected source and test assertions / same origin |
+All are same-family source or test/documentation observations. The review read six mechanisms, not six executed experiments.
 
 ## 8. Observations
 
-### O1 — Correlation survives rejection but projection can lose correlation
+### O1 — Two correlation channels, not one combined trace
 
-At the v0.27.0 tag, `events.py` places `call_id` outside dataclass fields so ordinary serialization can omit it. The guardrail test explicitly expects an end event carrying the rejected call's ID. The trace processor's opt-in callback is a different observable surface, and approval can create more than one span for the same logical call. This establishes representation and its limitations at that tag, not actual captured events in a deployed run.
+At v0.27.0, [Realtime event definition](https://github.com/openai/openai-agents-python/blob/3da5edaaaf56f0725f5f7f9eb8a87ccd9b99766f/src/agents/realtime/events.py#L47-L99) stores `call_id` on a base class outside child dataclass fields; its docstring specifically names `dataclasses.asdict` and `astuple` as omitting it. The [guardrail test](https://github.com/openai/openai-agents-python/blob/3da5edaaaf56f0725f5f7f9eb8a87ccd9b99766f/tests/realtime/test_session_approvals.py#L242-L280) asserts the callback did not execute and an end event nevertheless carries `call_guardrail_reject`. Separately, [TracingProcessor.on_function_tool_call_id](https://github.com/openai/openai-agents-python/blob/3da5edaaaf56f0725f5f7f9eb8a87ccd9b99766f/src/agents/tracing/processor_interface.py#L81-L97) is an opt-in **Runner function-tool** callback, not a Realtime event export mechanism. It explicitly excludes manual spans, other tool kinds and tracing-disabled runs. The SDK does not add this ID to the shared span/export; an approval may lead to another span carrying it. No shared join or cross-run uniqueness is proved between these two channels.
 
-### O2 — Transport result and business effect need different readbacks
+### O2 — Unknown transport outcome versus a local fixture effect
 
-The v0.28.0 reconcile demonstration intentionally loses the cancellation response after the demo peer accepts a request, then refreshes the original task on unknown outcome. The v0.29.0 after-approval example writes an application-owned order quantity before raising; its code expects a failed task and then consults the order record. These source examples expose two different relations: transport response ↔ task state, and task result ↔ business effect. Neither example was executed here.
+The [v0.28.0 reconcile example](https://github.com/openai/openai-agents-python/blob/bc66eb31a815c818e1b5c22a712114dfd0e725a2/examples/a2a/client/reconcile.py) deliberately closes the demo response and raises `httpx2.ReadError` in a response hook for `CancelTask`. The comment describes the intended failure as after the demo peer accepted cancellation; the hook itself does not independently verify remote business state. If `A2AError.outcome_unknown` is true, the source refreshes the already-known task and prints its observed state.
 
-### O3 — Terminal status at a pre-dispatch boundary is not terminal status after effect
+The [v0.29.0 after-approval example](https://github.com/openai/openai-agents-python/blob/853434bcd78ca542363ead8504d20cd56a49d011/examples/a2a/after_approval.py) uses ScriptedModel, InMemoryTaskStore and a local dictionary called `warehouse`. Its approved callback assigns `warehouse[ctx.context] = quantity` before intentionally raising ConnectionError. It expects the task to be FAILED and then reads the original order's dictionary entry. This illustrates the possibility of a local application state mutation alongside a failed task; nothing here verifies an actual remote warehouse or customer order.
 
-The v0.29.0 non-streaming response handler rejects provider responses marked cancelled, failed or incomplete before returning the response for conversion. The retained prior source test attempts to include a completed- or incomplete-marked call in a cancelled response and asserts no tool invocation. This is a specified ordering case, not evidence that every asynchronous cancellation prevents all external actions.
+### O3 — Cancelled response checked before conversion
 
-### O4 — Original receipt and present retention are separate clocks
+At v0.29.0, [non-streaming status check](https://github.com/openai/openai-agents-python/blob/853434bcd78ca542363ead8504d20cd56a49d011/src/agents/models/openai_responses.py#L932-L937) checks the response status for failed, incomplete or cancelled before returning it. The [tagged cancelled-response test](https://github.com/openai/openai-agents-python/blob/853434bcd78ca542363ead8504d20cd56a49d011/tests/models/test_openai_responses.py#L3015-L3056) supplies a mock HTTP 200 containing outer `cancelled` and a function-call item parameterized as completed or incomplete; it expects ModelBehaviorError, one mock request and no tool invocation. This narrows the finding to the non-streaming path and the declared test fixture. It was not executed by this study.
 
-The v0.30.0 pending-window source requires a visible suffix compatible with the expected appended items, preserving observed-count constraints and rejecting an ambiguous shorter repeated tail. The tagged tests distinguish rolling retention from limited retrieval, then check that ambiguous tail evidence does not produce compaction. An original append and a later usable snapshot are two observations, not necessarily the same evidence state.
+### O4 — Acknowledged append versus subsequently observed compaction input
+
+The tagged [compaction implementation](https://github.com/openai/openai-agents-python/blob/46167fb392dda864984e2097f4157a9cef588588/src/agents/memory/openai_responses_compaction_session.py#L1063-L1137) checks an expected pending window against observed digests; some shorter suffixes can be provisional, requiring a further read, rather than universally rejected. The [specific stale repeated-tail test](https://github.com/openai/openai-agents-python/blob/46167fb392dda864984e2097f4157a9cef588588/tests/memory/test_openai_responses_compaction_session.py#L535-L551) adds two equal items to a SimpleListSession, patches one subsequent read to return one item, asserts the mock compaction was not awaited, restores the read and asserts it is called with both items. This is a test of a stale-return ambiguity, not proof that a prior item was physically lost. No store was run here.
 
 ## 9. Counterevidence and competing interpretations
 
-The common shortcut is that a trace or final task status summarizes all necessary facts. P1 and P4 weaken this shortcut at a pre-dispatch boundary; P2 and P3 weaken it at a lost-response/post-effect boundary; P5 weakens it at a retention boundary. These are source-defined negative cases, not five newly executed independent experiments. An alternative explanation for the thematic continuity is the researcher's intentionally selected visibility and state-identity problem. No broad negative search or competing runtime comparison was performed, so counterevidence outside the selected sources remains unknown.
+The Realtime rejection test and the non-streaming cancelled-provider test propose different non-dispatch observations; the opt-in Runner callback cannot stand in for either. The local reservation example is a countermodel to the inference that FAILED means no mutation, but it supplies no real remote result. The stale-read test returns a shorter view of a still-retained list; treating an absent item as physical loss would be wrong even within the fixture design. None of these cases is a measured rate or a new executed result.
 
 ## 10. Negative space
 
@@ -110,21 +113,21 @@ No controlled external calls, real provider traces, persistent task-store fault 
 
 The qualitative criteria are source authority, exact object/revision, evidence directness, counterexample scope, and independence. Fixed tag blob readback was stronger for source semantics than release-description wording alone. Official example/test files document intended controls and expected assertions but do not substitute for execution receipts. Source-family concentration limits the comparison to an analytic structure across named versions. No aggregate numeric quality or performance score is appropriate.
 
-## 12. Analysis — decision boundaries rather than final-state aggregation
+## 12. Analysis — observation relations grounded in the retained source
 
-The cases admit a partial order of evidence *requirements*, not a universal maturity scale. At the correlation boundary the strongest justified assertion is the identity of an observation with a declared invocation when such identity is visible. To assert permission, another record must name the actor/tool/input, decision phase and applicable authority. To assert an effect, a receiving-side observation must identify the expected business subject and agreed effect criterion. To assert present usability of prior evidence, a fresh snapshot must establish the exact inputs remain observable, not simply that a prior write was acknowledged.
+The selected cases distinguish three specific questions that a received record cannot answer from its status flag alone. First, a Realtime end-event may preserve identification while the tool body remains uncalled; the Runner opt-in trace callback is a different channel, so its visibility cannot repair an absent Realtime field without a documented join. Second, the two A2A examples describe distinct intentionally injected errors: one loses a response, the other writes a local dictionary then raises. One reads the known task, the other the application record. A receiver must choose the observation that addresses the exact proposed effect rather than treating a local result as a universal receipt. Third, the repeat-tail fixture deliberately keeps both original items in its backing list; the deficient observation is the mocked read. A later complete read can resolve that discrepancy, but these source tests do not establish that all stores recover or that inaccessible items were lost.
 
-These requirements cannot be reduced to one Boolean. A rejected call can be fully correlated; a provider cancellation can establish non-dispatch in a particular inspected path; a failed result after a write can justify an unknown effect until receiver readback. The two kinds of failure demand different dispositions. Likewise, even if the receiver effect was observed at one time, it cannot settle retention at the later time of compaction. Retaining a claim's earlier observation identity while reporting current unavailability is preferable to reconstructing a missing artifact from a summary.
+| Bounded question | Inspectable discriminator provided by these sources |
+| --- | --- |
+| Is a rejected Realtime call correlated? | Named end event and ID plus the test's independent callback execution flag |
+| Is the Runner callback observation a shared span/export field? | Interface docstring distinguishes callback and export; a second span can carry same call ID |
+| Does a failure imply no effect? | Response-hook fixture is task-state reconciliation; scripted order fixture is dictionary readback |
+| Was this cancelled provider response converted into a tool execution? | Non-streaming outer status plus separate mock execution assertion |
+| Does a shorter returned history prove lost data? | Test's one-item read versus later two-item list, with compaction suppressed only while ambiguous |
 
-| Researcher question | Required direct record if materially asserted | Insufficient on its own |
-| --- | --- | --- |
-| Which invocation? | run/session scope, call ID, tool identity and observation surface | tool name or a terminal marker |
-| Was it authorized? | scoped decision and phase, linked actor/input and authority owner | correlated span or no pending interruption |
-| Did it produce intended effect? | receiver/business object and current readback matching the expected criterion, with time | local completed/failed status or permission |
-| Is evidence available to next phase? | retained revision/snapshot, compare occurrence count and suffix or exact object identity as appropriate | prior append receipt or a shorter matching tail |
-| Has the receiving research claim been accepted? | explicit review of expected proposition, effect and unresolved alternatives | transferred document, referenced evidence or a syntactically correct envelope |
+This is a source-specific analytic comparison. It does not create a mandatory review schema or an actual receiver acceptance protocol.
 
-The table is a derived research comparison, not a new protocol to authorize actions. It does not require durable-effect identity for read-only calls with no such claimed effect. A source-specific check could make a narrow non-dispatch claim when the relevant execution boundary is known; that is different from inferring no execution out of missing telemetry.
+中文：Realtime 与 Runner 的观察通道不同；A2A 示例分别模拟回复丢失和本地字典写入后异常；重复历史项测试故意返回短视图，而非实际删除原项目；以上针对具体接口和断言解释局部状态的含义，不推导真实业务结果、跨通道统一身份或通用因果模型
 
 ## 13. Interpretation and competing explanations
 
@@ -132,7 +135,7 @@ Observed facts are release/tag identities, fixed source code and source-defined 
 
 ## 14. Relation to this repository
 
-`DIRECTLY_RELEVANT` to typed claim evidence, preserved source identities, ambiguity, separate observation state and transfer acceptance. `CONTEXTUAL` for external executor/protocol operation. The current `core/claim_transfer.py` validates selected claims and preserves evidence/conflicts; `core/evidence_envelope.py` retains source-state/claim-body identities and exposes coverage rather than accepted scientific truth. Those modules are not an A2A executor, real receiver, or SDK compaction implementation. Similar epistemic separation is `PARALLEL_CONVERGENCE` only; no adoption, import dependency, historical influence or runtime gap has been established.
+`DIRECTLY_RELEVANT` to typed claim evidence, preserved source identities, ambiguity, separate observation state and transfer acceptance. `CONTEXTUAL` for external executor/protocol operation. The current [`core/claim_transfer.py`](https://github.com/lostlight530/epistemic-pipeline/blob/ce257a8de9d039a2fddbfc5f01f0b75eb859cebf/core/claim_transfer.py#L98-L159) selects requested IDs, copies source/evidence references, ambiguity flags, record digests and conflicts, and refuses absent requested IDs; this is shape/selection validation, not claim correctness. [`core/evidence_envelope.py`](https://github.com/lostlight530/epistemic-pipeline/blob/ce257a8de9d039a2fddbfc5f01f0b75eb859cebf/core/evidence_envelope.py#L124-L150) projects portable claim identity/reference fields, not claim prose; reference-resolution coverage is not accepted scientific truth. Those modules are not an A2A executor, real receiver, or SDK compaction implementation. Similar epistemic separation is `PARALLEL_CONVERGENCE` only; no adoption, import dependency, historical influence or runtime gap has been established.
 
 中文：对本仓有意义的是不同事实的独立归属，而非把外部软件的执行器、审批或压缩机制等同于现有证据封套；声明源身份、摘要、歧义、实际效果与独立验收各自需要证据，引用链接或工具可调用性没有这种授权和证明力
 
