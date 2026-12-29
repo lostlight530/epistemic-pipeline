@@ -45,16 +45,22 @@ Chronological process tracing of the existing selected Stage evidence, followed 
 
 ## 5. Turning points / phase transitions
 
-- **Q1: configuration and approval enter the evidence object.** I includes v0.7.0's handoff-history default and MCP manager, v0.8.0's resumable approval state, and v0.12.1's rejection messages. A run's visible history depends on configured behavior; an absent rejection reason need not justify a conclusion about another actor's permission.
-- **Q2: persistence and authorization have different failure conditions.** J includes sandbox/workspace snapshots (v0.14.0), documented approval-policy validation and compaction-replacement failure recovery (v0.16.1), plus pre-approval guardrails and private tool-result metadata (v0.17.6). A snapshot identity, recovery result, input validation and approved action are separately meaningful records.
-- **Q3: action identity becomes configuration-bound within tool orchestration.** K includes programmatic tool calling (v0.19.0), the distinct MCP 2026-07-28 specification, v0.22.0's replay redaction and terminal/accounting boundaries, and v0.22.3's conditional approval bound to validated arguments. The provenance of a selected function includes caller, applicable policy and exact input, not just a tool name.
-- **L partial: the selected December source study gives concrete negative cases.** October v0.24.0 pending-approval compaction remains a published change. The December v0.27.0–v0.30.0 source-bounded continuation distinguishes correlated events from permission, transport failure from receiver effects, terminal response from dispatch, and original append from current retained history. These are source observations and designed example/test cases, not proof of real deployment.
+Here the chronology is a sequence of **selected documentary objects**, not an observed change in measured agent behavior. The subsequent audit also re-read each of the fourteen SDK release records and the stable MCP release; all dates matched the earlier Stage records.
 
-Treat these as analytic phase changes in the selected materials, not industry-wide events or adoption estimates.
+| Stage / source links | Source-supported change | Analytic limit |
+| --- | --- | --- |
+| I / [v0.7.0](https://github.com/openai/openai-agents-python/releases/tag/v0.7.0), [v0.8.0](https://github.com/openai/openai-agents-python/releases/tag/v0.8.0), [v0.12.1](https://github.com/openai/openai-agents-python/releases/tag/v0.12.1) | Nested handoff history becomes opt-in; tool-approval interruption and serialized resume introduced; explicit rejection messages preserved across resume | No observed adoption or replay; changing a default and retaining a rejection message are distinct mechanisms |
+| J / [v0.14.0](https://github.com/openai/openai-agents-python/releases/tag/v0.14.0), [v0.16.1](https://github.com/openai/openai-agents-python/releases/tag/v0.16.1), [v0.17.6](https://github.com/openai/openai-agents-python/releases/tag/v0.17.6) | Beta sandbox agents introduce workspace manifests/snapshots; MCP approval-policy validation and failed-compaction restoration described; pre-approval tool-input guardrails added | A declared snapshot and valid policy/argument do not demonstrate an actual approved execution |
+| K / [v0.19.0](https://github.com/openai/openai-agents-python/releases/tag/v0.19.0), [MCP 2026-07-28](https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28), [v0.22.0](https://github.com/openai/openai-agents-python/releases/tag/v0.22.0), [v0.22.3](https://github.com/openai/openai-agents-python/releases/tag/v0.22.3) | Programmatic tool calling supports allowed_callers; independent protocol version clock; replay redaction/accounting isolation; conditional approvals align with validated arguments | These selected changes concern different scopes, not cross-version compatibility or tested server conformance |
+| L partial / [v0.24.0](https://github.com/openai/openai-agents-python/releases/tag/v0.24.0), [v0.27.0](https://github.com/openai/openai-agents-python/releases/tag/v0.27.0), [v0.28.0](https://github.com/openai/openai-agents-python/releases/tag/v0.28.0), [v0.29.0](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0), [v0.30.0](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0) | Pending approval defers automatic compaction; Realtime call IDs and distinct Runner tracing callback; A2A response-loss and local post-approval mutation examples; non-streaming cancelled response check; retained-input compaction checks | The December sources include fixture assertions and source inspection, not observed real execution. Refer to [December MTD](../stage-l-2026-q4/MONTH_2026_12_RECONSTRUCTION.md) for original event/commit scope |
+
+November's [retrospective](../stage-l-2026-q4/MONTH_2026_11_RECONSTRUCTION.md) remains a contextual comparison, including [v0.26.0](https://github.com/openai/openai-agents-python/releases/tag/v0.26.0) metadata override and history redaction; it was not promoted to a selected Stage version object.
 
 ## 6. Persistent structures
 
-I's need to preserve unavailable history persists in J's compaction recovery and K's privacy/redaction boundaries; L adds the question whether *current retained input* is still sufficient. I's human approval boundary persists in J's validation-before-approval and K's validated argument identity; L exposes the distinct receiver authority and lost-response questions. The common property is non-inheritance: a successful or failed state at one layer cannot certify every other layer.
+The linked I1/I3 and J2 records concern different persistence states: history configuration, rejection message retention, and failed-session-compaction restoration. K3's replay redaction is another explicit transformation, not evidence of missing execution. The later L material adds a stale repeated-item read test, which distinguishes the returned view from the store's actual contents in that fixture. Compare these as separate observation kinds, without asserting a uniform improvement in persistence.
+
+For authority, I2's approval interruption, J3's pre-approval input guardrail and K4's validated-argument conditional approval identify different conditions. In L's source example the approved local callback then mutates an in-memory dictionary and raises; this example does not demonstrate real receiver authority. Retain separate input validation, approval and observed result.
 
 ## 7. Emergence, maturation, decline, and reversal
 
@@ -62,8 +68,8 @@ I's need to preserve unavailable history persists in J's compaction recovery and
 | --- | --- | --- | --- | --- | --- |
 | Approval and resume | I human approval and serialization | J policy checks and K argument-sensitive rules | source-bounded release records | defaults can change, comparison not monotonic | scope decisions by actor/input/phase |
 | Environment and replay | I handoff configuration; J workspace snapshots | K tool spec revision/redaction; L retention context | retained documents, not actual workspace replay | earlier configured output cannot certify later visibility | preserve environment and timestamped snapshot |
-| Correlation and actual effects | I action/rejection states | L partial source-defined repeat-span/lost-response cases | direct source inspection only for selected L cases | end marker can describe rejection; failed task can coexist with an effect | require receiver observation for an effect assertion |
-| Delivery confidence | J recovery examples | K account/terminal distinction; L provider cancellation or stale-history case | no across-version controlled comparison | successful append can coexist with unavailable later history | separate old receipt and current observation |
+| Correlation and actual effects | I action/rejection states | L partial source-defined repeat-span/lost-response cases | direct source inspection only for selected L cases | end marker can describe rejection; scripted FAILED task is expected alongside a local dictionary mutation | require receiver observation for an effect assertion |
+| Delivery confidence | J recovery examples | K account/terminal distinction; L provider cancellation or stale-history case | no across-version controlled comparison | stale read can temporarily omit an acknowledged item in the source-defined fixture | separate old receipt and current observation |
 
 No observed broader adoption/decline series is available.
 
@@ -75,7 +81,7 @@ Later December sources include explicit tag and constituent relationships and so
 
 ## 9. Contradictions across time
 
-The October 19 YTD's statement that November and December were future belongs to that cut. Later records are additional history, not a correction of that valid earlier time observation. A source-defined completed or failed local outcome cannot settle a receiver's effect; a later read can contradict an assumption of current retention without falsifying an earlier acknowledged append. These are contradictions of an over-broad inference, not observed real-world contradiction rates.
+The October 19 YTD's statement that November and December were future belongs to that cut. Later records are additional history, not a correction of that valid earlier time observation. The tagged local A2A reservation example writes an in-memory dictionary before raising; FAILED alone does not establish whether a specific external receiver changed. The stale repeated-tail test mocks a shorter read while the original store retains two equal items. A deficient read is not evidence of physical loss. These are contradictions of an over-broad inference, not observed real-world contradiction rates.
 
 ## 10. Negative-space evolution
 
@@ -89,7 +95,7 @@ The annual selection is highly concentrated in one SDK project, with a separate 
 
 ### Independent convergence over time
 
-The selected source ideas reinforce the value of separating claim identity, evidence basis, source state and uncertainty rather than storing one global verified flag. This is parallel conceptual correspondence; no historical influence, interoperability or adoption is established.
+The selected source distinctions are analogous to [`core/claim_transfer.py`](https://github.com/lostlight530/epistemic-pipeline/blob/ce257a8de9d039a2fddbfc5f01f0b75eb859cebf/core/claim_transfer.py#L124-L154), which preserves named claim IDs, origin states, digest sets, evidence references, ambiguity and conflicts as separate fields. The implementation explicitly disclaims inherited scientific validity and evidence sufficiency. This is parallel conceptual correspondence; no historical influence, interoperability or adoption is established.
 
 ### Persistent deliberate divergence
 
@@ -125,7 +131,7 @@ The three closed Stage syntheses identify same-producer review; Stage L's review
 
 ## 18. Longitudinal conclusion
 
-The defensible 2026-to-date interpretation is that evidence in selected Agent release research increasingly needs explicit identity and scope at multiple checkpoints: configuration, input validation, approval, execution, receiver effect and later retained observation. A more detailed trace can reduce uncertainty about one relationship, without proving every subsequent relationship or certifying the receiving scientific claim. Stage L remains an open source study, so this interpretation is a conditional YTD continuation rather than Q4 acceptance or natural-year closure.
+Within this selected 2026 corpus, configuration, input validation, approval, execution and retained-input visibility are separately documented. The local order example and mocked shorter history return illustrate why observed application state and observation completeness cannot be inferred from a local outcome alone. A more detailed trace can reduce uncertainty about one relationship, without proving every subsequent relationship or certifying the receiving scientific claim. Stage L remains an open source study, so this interpretation is a conditional YTD continuation rather than Q4 acceptance or natural-year closure.
 
 中文：全年迄今的三个有界完成阶段提供了配置、授权、续跑、沙箱和工具协议等研究输入；第四季度部分材料进一步指出调用关联、业务效果和现时保留状态各自可能出现不同缺证，不把源码示例、发布或收到的本地状态升级为独立验收
 
