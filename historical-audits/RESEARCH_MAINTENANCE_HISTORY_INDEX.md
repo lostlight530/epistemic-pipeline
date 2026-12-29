@@ -62,24 +62,27 @@ October transition / 十月转变：
 
 ## 5. Historical collaboration and public product references / 历史协作与产品参考
 
-The retained initial collaborations in June were user-started coding-agent tasks covering research engine and evidence controls, structured output and boundary alignment / 本仓6月创立初期协作为人工发起的编码Agent任务，涉及研究引擎与证据控制、结构化输出和边界对齐
+| Product / 产品 | Repository history and concrete work / 本仓历史角色及产物 | Official entry and examples / 官方入口及案例 |
+| --- | --- | --- |
+| Google Labs (Google) | Foundation from 2026-06-19: user-started coding-agent tasks delivered Dynamic Engine/Gatekeeper/LLM Harness, rigid JSON output and logic boundaries / Dynamic Engine、Gatekeeper、LLM Harness、JSON结构化输出及逻辑边界 | [Historical entry / 历史入口](https://jules.google.com/session/readonly) · [engineering example / 工程案例](https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/) · [retirement notice / 退役公告](https://jules.google/docs/changelog/2026-10-29) |
+| ChatGPT Web and Tasks (OpenAI) | The 2026-10-14 four-group task scope included the three tool repositories; this repository's retained independent A1/A2, D14 and later monthly evidence records provide documentary continuity, with incomplete original cloud receipts / 10月14日确认的四组Web任务纳入三工具仓，本仓保留独立A1/A2、D14及后续月度证据，原云端回执未完整取得 | [Product / 产品](https://chatgpt.com/) · [research examples / 科研案例](https://openai.com/academy/research/) · [Tasks / 任务](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt) |
+| Codex (OpenAI) | Engineering use cases are relevant to native tools, evidence transfer and runtime failure boundaries; exact historical Codex attribution for this repository is unconfirmed / 官方工程案例适用于原生工具、证据移交与运行时失败边界，本仓具体历史协作身份未确认 | [Product / 产品](https://openai.com/codex/) · [official engineering use cases / 工程实践案例](https://openai.com/business/learn/how-openai-uses-codex/) |
+| ChatGPT Dot (OpenAI) | Human-authorized cross-repository history navigation on 2026-12-29, including the present stage/month index; a later documentary action, not a February–November run / 12月29日人类授权跨仓历史导航，整理本阶段月度索引，属后验文档工作 | [Product / 产品](https://openai.com/index/introducing-dots/) · [official work handoff / 工作交接案例](https://developers.openai.com/training/walkthroughs/dots/work-and-codex) |
+| GitHub Actions (GitHub) | From 2026-10-19 optional PR smoke checks, 13 visible October and 15 November runs; November checks included native tools, evidence transfer and runtime failure boundaries / 10月19日起可选PR检查，10月可见13次、11月15次，11月检查覆盖原生工具、证据移交与运行时失败边界 | [Product / 产品及环境](https://docs.github.com/en/actions/get-started/understand-github-actions) · [Python example / Python案例](https://docs.github.com/en/actions/tutorials/build-and-test-code/python) |
 
-The broader programme retired its long-term Google Labs collaboration role on 2026-10-21. Its 252-calendar-day span is programme-level, not this repository's individual duration / 整体长期协作职责于2026年10月21日退役，252个日历日是组合范围，不代表本仓单独协作时长
-
-| Product or service / 产品或服务 | Historical role and official reference / 历史职责与官方参考 |
-| --- | --- |
-| Google Labs (Google) | Early engineering assistance / 早期工程协助；[historical product entry / 历史产品入口](https://jules.google.com/session/readonly) · [official environment and example / 官方环境与案例](https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/) · [official retirement notice / 官方退役公告](https://jules.google/docs/changelog/2026-10-29) |
-| ChatGPT Web and Tasks (OpenAI) | Research assistance and programme-level task review / 研究协助与任务复核；[product / 产品](https://chatgpt.com/) · [research examples / 科研案例](https://openai.com/academy/research/) · [Tasks / 定时任务说明](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt) |
-| Codex (OpenAI) | Separate coding-agent product, engineering and verification reference / 独立编码Agent产品、工程与验证参考；[product / 产品](https://openai.com/codex/) · [official use cases / 官方真实案例](https://openai.com/business/learn/how-openai-uses-codex/) |
-| ChatGPT Dot (OpenAI) | ChatGPT collaboration and task coordination, not a separate underlying research system / ChatGPT协作与任务协调；[product / 产品](https://openai.com/index/introducing-dots/) · [official handoff example / 官方交接案例](https://developers.openai.com/training/walkthroughs/dots/work-and-codex) |
-| GitHub Actions (GitHub) | Independent machine-run checks / 独立机器检查；[product and environment / 产品及环境](https://docs.github.com/en/actions/get-started/understand-github-actions) · [official Python use example / 官方Python案例](https://docs.github.com/en/actions/tutorials/build-and-test-code/python) |
-
-Google announced the product retirement on 2026-10-29, read-only access after November 11 and shutdown on December 31; the historical entry is not a permanent archive / 谷歌10月29日发布产品退役公告，11月11日后只读、12月31日关闭，历史入口并非持久档案
-
-Vendor examples explain product capabilities, not this repository's actual task receipts, acceptance or independent reproduction / 厂商案例说明产品能力，不是本仓执行回执、验收或独立复现
+The long-term Google Labs collaboration role ended on 2026-10-21, with 252 calendar days counted at programme level, not this repository's individual duration. Google's 2026-10-29 announcement states read-only after November 11 and product shutdown on December 31 / 整体长期协作职责于10月21日退役，252日为组合时长；官方10月29日公告11月11日后只读，12月31日关闭产品
 
 ## 6. Execution environments and observed limitations / 执行环境与运行经验
 
-- External coding-agent cloud environments and ChatGPT Web/Tasks, Codex cloud and ChatGPT Dot are distinct execution or coordination surfaces. See [official Codex cloud environment / Codex云端环境](https://help.openai.com/en/articles/20001545-using-codex-cloud) / 外部编码Agent云端、ChatGPT Web与Tasks、Codex云端、ChatGPT Dot分别属于不同执行或协调入口
-- Historical programme experience includes web/cloud task timeouts and intermittent access to GitHub. Exact incident attribution and complete historical service receipts for this repository remain UNKNOWN. A lost connection, timeout or missing receipt does not itself establish non-execution / 组合历史经历包含网页及云端任务超时、GitHub连接不顺，本仓具体事件归属及完整回执仍未知，失联、超时或凭据缺失不能反推未执行
-- The retained repository Actions history establishes bounded PR checks, separate from actual research, historical task delivery and acceptance / 本仓保留的Actions历史仅支持限定PR检查，与真实科研、历史任务交付和验收分开
+| Environment / 环境 | Public operating surface / 公开运行形态 |
+| --- | --- |
+| Google Labs | Google Cloud task-level VM and authorized repository / Google Cloud任务级虚拟机与授权仓库 |
+| ChatGPT Web/Tasks | OpenAI-hosted conversations and tasks with authorized connections / OpenAI托管对话、任务及授权连接 |
+| Codex Web | Hosted isolated project workspace, see [Codex cloud / 云端说明](https://help.openai.com/en/articles/20001545-using-codex-cloud) / 托管隔离项目工作空间 |
+| ChatGPT Dot | Dedicated cloud computer and authorized connections / 独立云端电脑与授权连接 |
+| GitHub Actions | Hosted machine runner / 托管机器运行器 |
+
+- The 2026-08-31 three-horizon demonstration and September dated reconciliations establish this repository's local maintenance surfaces for evidence authority, claim identity and transfer; an external cloud task receipt is a different evidence object / 8月31日三周期示范及9月对账明确本地维护范围：证据权威、命题身份与移交，与外部云端任务回执身份不同
+- October–November original cloud execution receipts are incomplete; retained A1/A2, D-series and PR checks cannot substitute for Daily/Weekly/Monthly execution or Stage research acceptance / 十月至十一月原云端执行回执未收齐，留存A1/A2、D系列和PR检查不能代替日周月执行或阶段科研验收
+- Programme experience includes Web task timeouts and intermittent GitHub connectivity affecting current execution, remote delivery or readback; exact incident-to-repository attribution and cause remain UNKNOWN / 组合运行经验包括Web任务超时、GitHub连接不顺，可能影响当次执行、远端交付或回读，本仓具体事件归属与因果未知
+- Official cases, successful CI and documentary custody are separate from an actual historical run, independent reproduction and scientific acceptance / 官方案例、CI成功及文件留存均不等同历史真实运行、独立复现或科研验收
