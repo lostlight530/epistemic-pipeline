@@ -59,3 +59,18 @@ October transition / 十月转变：
 - Visible Actions history at inspection is scoped to retrievable run metadata: 29 runs, all PR-triggered and successful. Missing, expired or deleted historical logs/runs cannot be excluded / 当前可读取运行元数据合计29次，均PR触发且成功，不排除历史不可见或已清理记录
 - Repository custody, documentary review, native execution, independent reproduction, scientific conclusions and month closure are separate evidence states / 仓库存管、文档审查、原生执行、独立复现、科学结论与月末收口分别判断
 - Assembled on 2026-12-29, without adding history to any observation window / 本索引整理于12月29日，不向历史窗口新增执行
+
+## 5. Historical collaboration and public product references / 历史协作与产品参考
+
+- **Google Labs (Google), June 19–27 / 六月创立协作：** Three original user-started coding-agent deliveries developed the Dynamic Engine, Gatekeeper and LLM Harness, rigid JSON outputs and logic-boundary alignment. The programme's long-term collaboration role concluded on October 21 (252 calendar days at programme level); the October 29 product retirement notice announced read-only access after November 11 and shutdown on December 31 / 三次人工发起的编码Agent交付发展了Dynamic Engine、Gatekeeper、LLM Harness、严格JSON输出及逻辑边界，组合长期协作职责10月21日结束，252日为组合时长，官方10月29日公告11月11日后只读、12月31日关闭产品  
+  [Historical product entry / 历史产品入口](https://jules.google.com/session/readonly) · [Official engineering example / 官方工程案例](https://blog.google/innovation-and-ai/models-and-research/google-labs/jules/) · [Retirement notice / 退役公告](https://jules.google/docs/changelog/2026-10-29)
+- **ChatGPT (OpenAI), October 14 / 十月周期协作：** The four-group Web task scope included the three tool repositories. This repository's independent review centred on evidence authority, claim identity and transfer; the retained dated research and maintenance records span October–November / 四组Web任务纳入三工具仓，本仓独立复核聚焦证据权威、命题身份与移交，留存科研及维护记录延续至11月  
+  [ChatGPT](https://chatgpt.com/) · [Official research examples / 官方科研案例](https://openai.com/academy/research/) · [Tasks](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)
+- **ChatGPT Dot (OpenAI), December 29 / 十二月后验整理：** Human-authorized cross-repository history navigation delivered the six-stage, ten-month index now retained here / 人类授权跨仓历史整理，本索引形成六阶段、十个月导航  
+  [Dot](https://openai.com/index/introducing-dots/) · [Official work handoff / 官方工作交接案例](https://developers.openai.com/training/walkthroughs/dots/work-and-codex)
+
+## 6. Execution environments and observed limitations / 执行环境与运行经验
+
+- Google Labs used Google Cloud task-level virtual machines with authorized repositories. ChatGPT Web and Tasks use OpenAI-hosted conversations/tasks and authorized connections; Dot has a dedicated cloud computer and authorized connections / Google Labs采用Google Cloud任务级虚拟机与授权仓库，ChatGPT Web及Tasks经OpenAI托管对话与任务及授权连接，Dot拥有独立云端电脑与授权连接
+- The August 31 maintenance demonstration supplied a local three-horizon reference; in September its maintenance evidence was reconciled. The October–November external cloud receipts could not all be recovered, although original dated repository outputs remain navigable / 8月31日形成三周期本地维护参考，9月形成对应对账，10至11月外部云端回执未能完整取得，原有日期化仓库产物仍可查阅
+- Programme-level Web task timeouts and interrupted GitHub access affected task continuity and remote delivery or readback. This repository's specific incidents and causes remain unconfirmed / 组合层Web任务超时及GitHub连接中断影响任务连续性、远端交付或回读，本仓具体故障及成因未确认
