@@ -233,3 +233,11 @@ This is shape preservation, **not** a claim-truth, score-calibration, evidence-s
 Before selection and coverage calculation, the source validator additionally checks the reference and identity collections `origin_state_ids`, `claim_record_sha256s`, `source_refs`, `evidence_refs` and `evidence_relations`. Omitted/null collections remain allowed; supplied non-null collections must be arrays of nonempty strings. The existing string trimming and deduplication of valid lists remains unchanged.
 
 When supplied, `claim_origin_ambiguous` and `claim_identity_ambiguous` must be JSON booleans. Omitted flags retain the previous default; explicit null or non-boolean values fail instead of being coerced. This prevents malformed declarations from disappearing or changing meaning during transfer. The check does not infer missing evidence, adjudicate ambiguity, validate a hash's truth, or establish scientific acceptance.
+
+## Selected records and denominator / 选择记录与分母
+
+[`core/claim_transfer.py`](../../core/claim_transfer.py) validates supplied source claim records in `_load_json` before applying `_select_claims`. The selection converts supplied IDs to a trimmed set, then traverses the source claim array in its original order. Repeated requested IDs are deduplicated; matching source records are appended individually, including multiple rows with the same ID. Missing requested IDs or explicitly empty selections raise `ValueError`; omitted selection uses all valid source rows
+
+`_coverage` divides evidence-reference, origin-ambiguity and identity-ambiguity counts by `len(selected)`, returning null ratios when it is zero. The ambiguity fields are copied from source declarations, not derived from duplicate ID rows. The result is record-level coverage, not a unique proposition count or verified ambiguity adjudication
+
+原始 claim 数组在选择前先整体校验；请求 ID 经去重和去除首尾空白后作为成员集合，按源数组顺序保留每条匹配记录，显式空选择或缺失请求 ID 报错；覆盖分母是实际被选记录数，零记录时比率为 null；歧义字段继承来源声明而非由重复记录推断，不能将记录覆盖换算为独立命题的数量或判定歧义已解决
