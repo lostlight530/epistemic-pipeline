@@ -7223,3 +7223,8 @@ This is a **later dated registry observation**; all earlier A2 `STAGE_I_NOT_EVID
 - Previous router object SHA `d354c0e5b3ca88f8530e2d0a7ed6f2f7c24aec46` is preserved in Git history; this forward pointer does not revise earlier A1/A2 authored source snapshots
 - No new OpenAI Agents SDK runtime install, MCP authority test, effect receipt or CI conformance was executed by this routing correction
 - November remains OPEN and Q4 Stage L stays IN_PROGRESS; the next valid relation requires another independently merged A1
+
+
+## 2026-12-30 cross-year YTD continuation / 跨年迄今研究准备
+
+[2024→2026 YTD continuation](longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-12-30.md) is a source-bounded comparison of evidence non-inheritance across completed A–K and partial L, using the original December 27 selected-source cutoff. The October 19 cross-year bridge, 2024 and 2025 annual works and all historical Stage records remain unchanged. This route is not a research conclusion, natural-year final, Stage L synthesis/handoff or periodic maintenance event.
