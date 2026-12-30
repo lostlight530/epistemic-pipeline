@@ -162,3 +162,8 @@ The dated 2026-10-19 research and source-selection sections above remain histori
 ## December 27 MTD navigation / 十二月迄今研究导航
 
 [December 2026 month-to-date research](stage-l-2026-q4/MONTH_2026_12_RECONSTRUCTION.md) · [source register](stage-l-2026-q4/SOURCE_OBJECT_REGISTER.md#december-27-successor-source-register) · [evidence chart](stage-l-2026-q4/EVIDENCE_CHART.md#december-27-comparison) · [review](stage-l-2026-q4/RESEARCH_REVIEW.md#december-27-documentary-self-review). 3 stable successor versions, actual date and cutoff retained separately; Stage L and December remain OPEN. The existing November retrospective and October cross-year synthesis retain their exact historical evidence scopes.
+
+
+## 2026-12-30 YTD continuation route / 年度迄今研究准备
+
+[2026 YTD through the retained December 27 source cutoff](longitudinal/LONGITUDINAL_SYNTHESIS_2026_YTD_2026-12-30.md) is a new, source-bounded longitudinal interpretation using completed I–K and partial L context, not a quarter/year final. The October 19 YTD preserves its original cutoff. This current reading route does not declare Stage L synthesis, handoff, independent research acceptance or a new native execution.
