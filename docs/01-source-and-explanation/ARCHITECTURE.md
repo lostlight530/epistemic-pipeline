@@ -172,6 +172,14 @@ score change != Bayesian update
 
 Checkpoint graph identity protects bounded resume from mismatched graph definitions. It cannot guarantee deterministic replay of external providers/tools
 
+### Trace-chain and checkpoint boundaries
+
+[`RunTracer.verify_chain`](../../core/run_tracer.py) starts at `GENESIS`, skips blank lines, and checks each present JSON record's preceding hash and canonical JSON digest after removing its stored `hash`. It has no expected record count or trusted external terminal digest input. A valid chain therefore establishes internal linkage for retained records, not presence of the expected terminal event
+
+[`StateMachineEngine._load_checkpoint`](../../core/engine.py) rejects missing or mismatched graph SHA-256 and mismatched graph ID, then returns only dictionary-valued result records whose stored status is `success`. The loader checks graph identity and filters retained results; it does not independently reconstruct provider execution or external effects. The trace verifier and checkpoint loader implement different predicates
+
+轨迹检查以 GENESIS 为起点，跳过空行，逐条核对实际保留记录的前向哈希与规范化内容摘要；其输入没有预期记录数或外部可信的末端摘要，不能由合法保留链推断终态已产生；检查点加载器另行核对 graph ID 和 graph SHA-256，只保留状态为 success 的字典结果，不复现原始执行或核验外部效果
+
 ## PROV-aligned lineage
 
 `core/provenance.py` emits payload-minimizing project JSON using PROV concepts. It is not PROV-O RDF serialization or complete standards conformance
