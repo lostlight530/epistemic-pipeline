@@ -241,3 +241,8 @@ The decision implemented in `core/claim_audit.py::_audit_state` is ordered:
 **Counterexample:** a claim with a locally present evidence URL and a real contradiction can be `conflict_recorded`, not `verified`; attaching an additional structural result can change the label to `structurally_checked_with_conflict` while the contradiction remains. In neither case has a theorem, evaluation benchmark, source authority, independent reproduction or implementation correctness been established.
 
 Claim identity needs more than a shared string: when `claim_id` repeats with different structured records or different origin state IDs, `claim_record_sha256s`, `origin_state_ids`, `claim_identity_ambiguous` and `claim_origin_ambiguous` retain that multiplicity. Do not silently choose one record as canonical from the first occurrence.
+
+The producer groups registry records by `claim_id`; `origin_state_id` and `claim_record_sha256` are populated only when their respective sets contain exactly one item. Multiple states with one record digest indicate origin ambiguity without necessarily indicating identity ambiguity. `test_envelope_claim_index_preserves_duplicate_record_identity` checks the retained two-state/two-digest fixture across `build_claim_verification`, `_build_claim_index` and the evidence envelope: the plural fields survive, the ambiguous singular fields are null, and the unique registry entry retains its original state and digest
+
+该测试对照的是实际声明记录的结构身份保留，而不是判断哪一个声明为真；状态集合与摘要集合分别决定对应歧义字段
+
