@@ -2,7 +2,7 @@
 
 This is a **classification/navigation index**, not a newly performed audit or an A1/A2/D-task deliverable. The repository's archived record bodies, original producer identities, dated facts, and Git blobs are authoritative at their historical versions. No native Stage files, original independent A1/A2 task artifacts, periodic D-task records, contracts, workflows, or paths outside `historical-audits/` are changed here.
 
-- [Research and Maintenance History Index / 科研与维护历史索引](RESEARCH_MAINTENANCE_HISTORY_INDEX.md) — February–November stage and monthly navigation
+- [Research and Maintenance History Index / 科研与维护历史索引](RESEARCH_MAINTENANCE_HISTORY_INDEX.md) — February–November original navigation, December supplements, and January continuation
 
 ## Retained archive class
 

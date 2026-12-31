@@ -1,6 +1,8 @@
 # Research and Maintenance History Index / 科研与维护历史索引
 
-**epistemic-pipeline · 2026-02-01–2026-11-30 (Asia/Shanghai)**
+**epistemic-pipeline · 2026-02-01–2026-11-30 original index; December supplements through 2026-12-31 (Asia/Shanghai)**
+
+The January continuation is indexed below; original historical cutoffs remain unchanged / 一月承接见下方入口，历史记录原有截止不变
 
 Historical navigation only, not research, audit, an operational contract or an execution receipt / 仅作历史导航，不构成科研发现、新审计、运行合同或执行回执
 
@@ -120,3 +122,8 @@ The source review cutoff is `2026-12-30T16:22:48Z`, and the A2 relation cutoff i
 | Month / 月 | The Dec31 A1 records a monthly scan with as-of date Dec30 (last completed day, 27 baseline hashes); [Stage L December research](../maintenance/frontier-research/stage-l-2026-q4/MONTH_2026_12_RECONSTRUCTION.md) retains 5 selected upstream objects through Dec27; [D30 as-of audit](../maintenance/frontier-research/annotations/2026-12-30_D30_PERIODIC_AS_OF.md) — dated A1/A2 review | Structural maintenance, external-source research and periodic documentary audit are three different owners; December remains open / 月结构维护、上游选源科研和独立周期审计分属三个记录类别，十二月尚未结算 |
 
 [2026 YTD continuation](../maintenance/frontier-research/longitudinal/LONGITUDINAL_SYNTHESIS_2026_YTD_2026-12-30.md) and [2024–2026 YTD continuation](../maintenance/frontier-research/longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-12-30.md) are documentary interpretations with retained Dec27 selected-source cutoff: not a Dec31 external-source survey. December, W53, Stage L and 2026 remain OPEN at this early-day cutoff; no new periodic execution, scientific acceptance or annual closure is recorded here / 年度及跨年材料保留选源截至27日，31日部分日文档不替代新外部观测或自然年结束
+
+## 2027-01-01 continuation / 一月承接
+
+- [January 1 A1 month-start source carryover](../maintenance/frontier-research/annotations/2027-01-01_A1_MONTH_START_SOURCE_CONTENT.md) · [January 1 A2 relationship review](../maintenance/frontier-research/annotations/2027-01-01_A2_MONTH_RELATIONS.md) — distinct original records, empty January A1 primary window, separately identified December carryover / 原始任务分别留存，一月主窗口为空，十二月承接证据单独列示
+- [Current frontier research entry](../maintenance/frontier-research/README.md) — navigation only; no new annual, monthly or Stage closure / 目录导航不构成新周期或阶段结算
