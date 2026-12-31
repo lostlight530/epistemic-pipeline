@@ -23,6 +23,7 @@ import hashlib
 import json
 import sys
 import uuid
+from contextlib import redirect_stdout
 from pathlib import Path
 from typing import Any, Dict, Iterable, Optional
 
@@ -329,18 +330,21 @@ def main(argv=None) -> int:
     )
     args = parser.parse_args(argv)
 
-    result = run_bundle(
-        args.graph,
-        resume_from=args.resume_from,
-        trace_dir=args.trace_dir,
-        checkpoint_dir=args.checkpoint_dir,
-        provenance_dir=args.provenance_dir,
-        claim_audit_dir=args.claim_audit_dir,
-        evidence_dir=args.evidence_dir,
-        human_review=args.human_review,
-        upstream_artifact_refs=args.upstream_artifact_ref,
-        upstream_evidence_refs=args.upstream_evidence_ref,
-    )
+    # The CLI reserves stdout for its machine-readable result; engine progress
+    # remains visible on stderr without changing the Python API.
+    with redirect_stdout(sys.stderr):
+        result = run_bundle(
+            args.graph,
+            resume_from=args.resume_from,
+            trace_dir=args.trace_dir,
+            checkpoint_dir=args.checkpoint_dir,
+            provenance_dir=args.provenance_dir,
+            claim_audit_dir=args.claim_audit_dir,
+            evidence_dir=args.evidence_dir,
+            human_review=args.human_review,
+            upstream_artifact_refs=args.upstream_artifact_ref,
+            upstream_evidence_refs=args.upstream_evidence_ref,
+        )
     print(
         json.dumps(
             {

@@ -151,6 +151,70 @@ class CrossRepositoryContract(unittest.TestCase):
                 ["c1", "c2"],
             )
 
+    def test_claim_transfer_rejects_nonfinite_json_and_preserves_destination(self):
+        from core.claim_transfer import write_claim_transfer
+
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "source.json"
+            target = Path(td) / "transfer.json"
+            original_destination = b'{"retained":true}\n'
+            for token in ("NaN", "Infinity", "-Infinity", "1e999", "-1e999"):
+                with self.subTest(token=token):
+                    raw = ('{"profile":"epistemic-pipeline/claim-verification",'
+                           '"claims":[{"claim_id":"c1","heuristic_scores":{"final":'
+                           + token + '}}]}').encode("utf-8")
+                    source.write_bytes(raw)
+                    target.write_bytes(original_destination)
+                    with self.assertRaisesRegex(ValueError, "finite"):
+                        build_claim_transfer(source)
+                    result = subprocess.run(
+                        [sys.executable, str(ROOT / "core" / "claim_transfer.py"),
+                         str(source), "--output", str(target)],
+                        cwd=ROOT, capture_output=True, text=True,
+                    )
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("finite", result.stderr)
+                    self.assertEqual(source.read_bytes(), raw)
+                    self.assertEqual(target.read_bytes(), original_destination)
+
+            source.write_text('{"profile":"epistemic-pipeline/claim-verification",'
+                              '"claims":[{"claim_id":"c1","heuristic_scores":{"final":0.5}}]}',
+                              encoding="utf-8")
+            valid = build_claim_transfer(source)
+            self.assertEqual(valid["claims"][0]["heuristic_scores"]["final"], 0.5)
+            write_claim_transfer(valid, target)
+            self.assertEqual(json.loads(target.read_text())["claims"][0]["heuristic_scores"]["final"], 0.5)
+            retained = target.read_bytes()
+            valid["claims"][0]["heuristic_scores"]["final"] = float("nan")
+            with self.assertRaises(ValueError):
+                write_claim_transfer(valid, target)
+            self.assertEqual(target.read_bytes(), retained)
+            self.assertEqual(list(Path(td).glob(".*.tmp")), [])
+
+    def test_run_bundle_cli_stdout_is_one_json_document(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            artifact = root / "artifact.json"
+            artifact.write_text('{"profile":"auto-doc-engine/artifact-record"}',
+                                encoding="utf-8")
+            args = [sys.executable, str(ROOT / "core" / "run_bundle.py"),
+                    str(ROOT / "graphs" / "linear.yaml"),
+                    "--upstream-artifact-ref", str(artifact)]
+            for option in ("trace", "checkpoint", "provenance", "claim-audit", "evidence"):
+                args.extend([f"--{option}-dir", str(root / option)])
+            result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
+                                    encoding="utf-8")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            receipt = json.loads(result.stdout)
+            self.assertEqual(receipt["status"], "success")
+            self.assertEqual(receipt["upstream_artifact_ref_count"], 1)
+            self.assertIn("执行状态", result.stderr)
+            for key in ("provenance_path", "claim_audit_path", "evidence_envelope_path"):
+                self.assertTrue(Path(receipt[key]).is_file(), key)
+            envelope = json.loads(Path(receipt["evidence_envelope_path"]).read_text(encoding="utf-8"))
+            self.assertEqual(envelope["upstream_inputs"]["artifact_refs"][0]["file_sha256"],
+                             "sha256:" + hashlib.sha256(artifact.read_bytes()).hexdigest())
+
     def test_claim_transfer_rejects_malformed_source_shapes_without_data_loss(self):
         malformed = [
             ("claims-object", {"claims": {"c1": {"claim_id": "c1"}}}, "claims"),

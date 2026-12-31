@@ -74,6 +74,8 @@ Project-owned identifiers remain unversioned.
 
 The source JSON must carry `epistemic-pipeline/claim-verification`. Wrong-profile JSON fails explicitly rather than being guessed into a claim audit.
 
+The transfer boundary rejects the non-JSON constants `NaN`, `Infinity`, and `-Infinity` ([RFC 8259 §6](https://www.rfc-editor.org/rfc/rfc8259#section-6)), as well as floating-point numbers outside Python’s finite float range. The writer also rejects non-finite values in caller-supplied records before atomically replacing an existing destination. Finite observations retain their numeric values; a rejected input does not modify either source or destination.
+
 A caller may select one or more claim IDs. A requested ID not present in the source claim audit fails explicitly rather than being silently manufactured.
 
 Selecting a claim means only that the claim record is intentionally being handed to a downstream context. It does not mean accepted, verified, corroborated, publishable, or true.

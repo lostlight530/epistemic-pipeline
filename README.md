@@ -343,6 +343,8 @@ provider metadata != AI-text detection
 
 ## Evidence-bearing CLI
 
+The run-bundle CLI sends execution progress to stderr and emits one JSON receipt on stdout; redirect stdout to capture it without discarding progress. The receipt records the run status and evidence paths. The Python API keeps its existing behavior.
+
 ```bash
 python3 core/run_bundle.py graphs/linear.yaml \
   --human-review partial \
