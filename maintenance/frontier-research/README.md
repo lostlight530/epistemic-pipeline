@@ -219,12 +219,14 @@ The dated 2026-10-19 research and source-selection sections above remain histori
 
 | Surface / 对象 | Existing canonical location / 现有规范路径 | 2027 rule / 承接规则 |
 | --- | --- | --- |
-| Independent A1/A2 | `maintenance/frontier-research/annotations/` | Use the existing `YYYY-MM-DD_A1_SOURCE_CONTENT_REVIEW.md` and `YYYY-MM-DD_A2_MONTH_RELATIONS.md` forms only after corresponding work; reset the month-to-date evidence window without rewriting prior dates |
+| Independent A1/A2 | `maintenance/frontier-research/annotations/` | Use the existing `YYYY-MM-DD_A1_SOURCE_CONTENT_REVIEW.md`, month-start `YYYY-MM-DD_A1_MONTH_START_SOURCE_CONTENT.md`, and `YYYY-MM-DD_A2_MONTH_RELATIONS.md` forms only after corresponding work; reset the month-to-date evidence window without rewriting prior dates |
 | D7/D10/D14/D30 | `maintenance/frontier-research/annotations/` | Keep distinct original audit identities, actual cutoffs and existing naming; no pre-created audit receipts |
 | Native Stage/Part and longitudinal work | `maintenance/frontier-research/` and `longitudinal/` | Follow the native owner and eligible trigger; preserve A–L history and do not use a calendar handoff as a Stage synthesis |
 | Historical corrections and audits | [historical-audits index](../../historical-audits/INDEX.md) | Preserve its numbered subject categories and add only actual dated corrections to their appropriate owner; no annual copy or move |
 
 The December [A1](annotations/2026-12-31_A1_SOURCE_CONTENT_REVIEW.md), [A2](annotations/2026-12-31_A2_MONTH_RELATIONS.md) and [D30 AS_OF](annotations/2026-12-30_D30_PERIODIC_AS_OF.md) remain separate retained evidence. ISO W53 of 2026 spans the new-year boundary through 2027-01-03; this handoff neither splits that identity nor declares a weekly close
+
+The January 1 [A1 month-start source carryover](annotations/2027-01-01_A1_MONTH_START_SOURCE_CONTENT.md) and [A2 relationship review](annotations/2027-01-01_A2_MONTH_RELATIONS.md) are now retained at their existing paths. They distinguish the empty January A1 primary window from the readback of December evidence; the A2 review follows the accepted A1. These records do not establish a new January native execution or a Stage synthesis
 
 Read the [maintenance cadence](../../docs/03-maintenance-and-audit/MAINTENANCE_CADENCE.md), [independent operating bridge](../../docs/03-maintenance-and-audit/independent-gpt/README.md), [machine configuration](../cadence.yaml), and [date-aware scanner](../../core/maintenance_cadence.py) before actual maintenance. The scanner already determines calendar-month status using the supplied year and month; no year-specific code change or new schedule is necessary. This handoff records no execution or new claim/source identity, runtime authority and evidence handoff
 
