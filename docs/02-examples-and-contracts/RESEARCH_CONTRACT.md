@@ -23,18 +23,18 @@
 | --- | --- |
 | Repository role | 仓库角色 |
 | Stable project identifiers | 稳定项目身份 |
-| Document-authority contract | 该合同的实际规则、证据和失败范围 |
-| Runtime-policy contract | 该合同的实际规则、证据和失败范围 |
+| Document-authority contract | 文档权威顺序合同 |
+| Runtime-policy contract | 运行时策略合同 |
 | Claim/evidence contract | Claim 与 Evidence 合同 |
-| Claim-verification contract | 该合同的实际规则、证据和失败范围 |
-| Claim-transfer contract | 该合同的实际规则、证据和失败范围 |
-| Assertion / observation basis contract | 该合同的实际规则、证据和失败范围 |
-| Audit-coverage contract | 该合同的实际规则、证据和失败范围 |
-| Score contract | 该合同的实际规则、证据和失败范围 |
-| Trace contract | 该合同的实际规则、证据和失败范围 |
-| Checkpoint contract | 该合同的实际规则、证据和失败范围 |
-| Provenance contract | 该合同的实际规则、证据和失败范围 |
-| Evidence Envelope contract | 该合同的实际规则、证据和失败范围 |
+| Claim-verification contract | Claim 核查合同 |
+| Claim-transfer contract | Claim 交接合同 |
+| Assertion / observation basis contract | 断言与观察依据合同 |
+| Audit-coverage contract | 审计覆盖合同 |
+| Score contract | 启发式分数合同 |
+| Trace contract | 执行追踪合同 |
+| Checkpoint contract | 检查点与恢复合同 |
+| Provenance contract | 来源溯源合同 |
+| Evidence Envelope contract | 证据封套合同 |
 
 **保存不确定性 / Preserve unknowns:** 原始冲突、缺失来源、非概率 score 与失败注入观察保持各自身份，本节不新增科学或外部效果验证 / Historical and local evidence states are not silently promoted
 

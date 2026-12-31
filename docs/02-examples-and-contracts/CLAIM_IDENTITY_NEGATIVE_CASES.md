@@ -10,9 +10,9 @@
 
 | English chapter / 原章节 | 中文对应定位 / Chinese meaning |
 | --- | --- |
-| Identity model | 该合同的实际规则、证据和失败范围 |
-| Negative-case matrix | 该合同的实际规则、证据和失败范围 |
-| Reproducibility boundary | 该合同的实际规则、证据和失败范围 |
+| Identity model | Claim 身份模型 |
+| Negative-case matrix | 身份冲突与负例矩阵 |
+| Reproducibility boundary | 复现与验证边界 |
 
 **保存不确定性 / Preserve unknowns:** 原始冲突、缺失来源、非概率 score 与失败注入观察保持各自身份，本节不新增科学或外部效果验证 / Historical and local evidence states are not silently promoted
 

@@ -26,15 +26,15 @@
 | Stable project identifiers | 稳定项目身份 |
 | Dependency graph | 依赖图 |
 | Provider boundary and assertion basis | Provider 与断言依据边界 |
-| Runtime policy | 该合同的实际规则、证据和失败范围 |
-| Score layer | 该合同的实际规则、证据和失败范围 |
-| Trace and checkpoint | 该合同的实际规则、证据和失败范围 |
-| PROV-aligned lineage | 该合同的实际规则、证据和失败范围 |
-| Claim-verification architecture | 该合同的实际规则、证据和失败范围 |
-| Claim assertion / observation basis | 该合同的实际规则、证据和失败范围 |
-| Dimensional claim audit coverage | 该合同的实际规则、证据和失败范围 |
-| Claim-transfer architecture | 该合同的实际规则、证据和失败范围 |
-| Evidence Envelope | 该合同的实际规则、证据和失败范围 |
+| Runtime policy | 运行时策略及约束判定 |
+| Score layer | 启发式分数与传播层 |
+| Trace and checkpoint | 执行追踪与检查点恢复 |
+| PROV-aligned lineage | PROV 对齐的生成和来源关系 |
+| Claim-verification architecture | Claim 核查组件与审计结构 |
+| Claim assertion / observation basis | Claim 断言及观察依据 |
+| Dimensional claim audit coverage | 分维度的 Claim 审计覆盖 |
+| Claim-transfer architecture | Claim 选择与交接结构 |
+| Evidence Envelope | 证据封套 |
 
 **保存不确定性 / Preserve unknowns:** 原始冲突、缺失来源、非概率 score 与失败注入观察保持各自身份，本节不新增科学或外部效果验证 / Historical and local evidence states are not silently promoted
 

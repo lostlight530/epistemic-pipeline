@@ -10,20 +10,20 @@
 
 | English chapter / 原章节 | 中文对应定位 / Chinese meaning |
 | --- | --- |
-| Choose the smallest owning layer | 该合同的实际规则、证据和失败范围 |
-| Custom graph | 该合同的实际规则、证据和失败范围 |
-| Custom state behavior | 该合同的实际规则、证据和失败范围 |
+| Choose the smallest owning layer | 选择最小职责层进行定制 |
+| Custom graph | 自定义依赖图 |
+| Custom state behavior | 自定义状态行为 |
 | Custom provider | 自定义 Provider |
 | Custom runtime policy | 自定义 Runtime Policy |
-| Custom score network | 该合同的实际规则、证据和失败范围 |
-| Custom claim verification | 该合同的实际规则、证据和失败范围 |
-| Custom claim transfer | 该合同的实际规则、证据和失败范围 |
-| Custom audit coverage | 该合同的实际规则、证据和失败范围 |
-| Custom evidence handoff | 该合同的实际规则、证据和失败范围 |
-| Trace customization | 该合同的实际规则、证据和失败范围 |
-| Provenance customization | 该合同的实际规则、证据和失败范围 |
-| Maintenance customization | 该合同的实际规则、证据和失败范围 |
-| Cross-repository handoff | 该合同的实际规则、证据和失败范围 |
+| Custom score network | 自定义启发式分数网络 |
+| Custom claim verification | 自定义 Claim 核查 |
+| Custom claim transfer | 自定义 Claim 交接 |
+| Custom audit coverage | 自定义审计覆盖维度 |
+| Custom evidence handoff | 自定义证据交接对象 |
+| Trace customization | 自定义执行追踪 |
+| Provenance customization | 自定义来源与活动关系 |
+| Maintenance customization | 自定义维护检查 |
+| Cross-repository handoff | 跨仓交接规则 |
 
 **保存不确定性 / Preserve unknowns:** 原始冲突、缺失来源、非概率 score 与失败注入观察保持各自身份，本节不新增科学或外部效果验证 / Historical and local evidence states are not silently promoted
 

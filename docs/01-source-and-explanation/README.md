@@ -10,10 +10,10 @@
 
 | English chapter / 原章节 | 中文对应定位 / Chinese meaning |
 | --- | --- |
-| Implementation map | 该合同的实际规则、证据和失败范围 |
-| Architecture and explanation | 该合同的实际规则、证据和失败范围 |
-| Core epistemic boundaries | 该合同的实际规则、证据和失败范围 |
-| Cross-layer reading | 该合同的实际规则、证据和失败范围 |
+| Implementation map | 实现模块与职责定位 |
+| Architecture and explanation | 架构说明与技术文档 |
+| Core epistemic boundaries | 核心证据与认识边界 |
+| Cross-layer reading | 跨层资料阅读路径 |
 
 **保存不确定性 / Preserve unknowns:** 原始冲突、缺失来源、非概率 score 与失败注入观察保持各自身份，本节不新增科学或外部效果验证 / Historical and local evidence states are not silently promoted
 

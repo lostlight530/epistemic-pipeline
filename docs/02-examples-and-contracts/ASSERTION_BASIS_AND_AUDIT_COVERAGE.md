@@ -21,18 +21,18 @@
 
 | English chapter / 原章节 | 中文对应定位 / Chinese meaning |
 | --- | --- |
-| 1. Purpose | 该合同的实际规则、证据和失败范围 |
-| 2. Assertion and observation bases | 该合同的实际规则、证据和失败范围 |
-| 3. Claim audit coverage | 该合同的实际规则、证据和失败范围 |
-| 4. Claim-transfer coverage | 该合同的实际规则、证据和失败范围 |
-| 5. No aggregate audit score | 该合同的实际规则、证据和失败范围 |
-| 6. Evidence Envelope coverage | 该合同的实际规则、证据和失败范围 |
-| 7. No automatic AI detection | 该合同的实际规则、证据和失败范围 |
-| 8. Maintenance coverage is separate | 该合同的实际规则、证据和失败范围 |
-| 9. Relation to research-agent work | 该合同的实际规则、证据和失败范围 |
-| 10. Document / stage status | 该合同的实际规则、证据和失败范围 |
-| 11. Hard boundaries | 该合同的实际规则、证据和失败范围 |
-| Coverage is field occupancy, not epistemic strength | 该合同的实际规则、证据和失败范围 |
+| 1. Purpose | 1. 目标与适用范围 |
+| 2. Assertion and observation bases | 2. 断言与观察依据类型 |
+| 3. Claim audit coverage | 3. Claim 审计覆盖维度 |
+| 4. Claim-transfer coverage | 4. Claim 交接覆盖与分母 |
+| 5. No aggregate audit score | 5. 不计算聚合审计分数 |
+| 6. Evidence Envelope coverage | 6. 证据封套覆盖维度 |
+| 7. No automatic AI detection | 7. 不自动检测 AI 生成内容 |
+| 8. Maintenance coverage is separate | 8. 维护覆盖独立于证据覆盖 |
+| 9. Relation to research-agent work | 9. 与研究型 Agent 工作的关系 |
+| 10. Document / stage status | 10. 文档与阶段状态 |
+| 11. Hard boundaries | 11. 不可跨越的证据边界 |
+| Coverage is field occupancy, not epistemic strength | 覆盖度表示字段有值，不表示证据强度 |
 
 **保存不确定性 / Preserve unknowns:** 原始冲突、缺失来源、非概率 score 与失败注入观察保持各自身份，本节不新增科学或外部效果验证 / Historical and local evidence states are not silently promoted
 

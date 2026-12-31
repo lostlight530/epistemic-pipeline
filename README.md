@@ -4,7 +4,12 @@
 
 > Evidence-aware state-machine execution for research workflows, with explicit claim/evidence/conflict structure, runtime policy, recovery identity, provenance, claim verification, claim transfer, assertion basis, dimensional audit coverage, compact evidence handoff, and phase-aware maintenance
 
-[Architecture](docs/01-source-and-explanation/ARCHITECTURE.md) · [Research Contract](docs/02-examples-and-contracts/RESEARCH_CONTRACT.md) · [Claim Audit Contract](docs/02-examples-and-contracts/CLAIM_AUDIT_CONTRACT.md) · [Claim Transfer Contract](docs/02-examples-and-contracts/CLAIM_TRANSFER_CONTRACT.md) · [Assertion Basis & Audit Coverage](docs/02-examples-and-contracts/ASSERTION_BASIS_AND_AUDIT_COVERAGE.md) · [Maintenance](docs/03-maintenance-and-audit/MAINTENANCE_CADENCE.md) · [Document Status](docs/03-maintenance-and-audit/DOCUMENT_STATUS.md) · [August Stage Close](docs/03-maintenance-and-audit/history/STAGE_2026_08_MAINTENANCE.md) · [Customization](docs/02-examples-and-contracts/CUSTOMIZATION_GUIDE.md) · [Frontier Alignment](docs/03-maintenance-and-audit/history/FRONTIER_ALIGNMENT.md)
+## Reading routes / 阅读入口
+
+- **Architecture and implementation:** [Architecture](docs/01-source-and-explanation/ARCHITECTURE.md) · [Source and explanation](docs/01-source-and-explanation/README.md)
+- **Contracts and use:** [Research Contract](docs/02-examples-and-contracts/RESEARCH_CONTRACT.md) · [Claim Audit Contract](docs/02-examples-and-contracts/CLAIM_AUDIT_CONTRACT.md) · [Claim Transfer Contract](docs/02-examples-and-contracts/CLAIM_TRANSFER_CONTRACT.md) · [Assertion Basis & Audit Coverage](docs/02-examples-and-contracts/ASSERTION_BASIS_AND_AUDIT_COVERAGE.md) · [Customization](docs/02-examples-and-contracts/CUSTOMIZATION_GUIDE.md)
+- **Frontier research:** [A–L research history](maintenance/frontier-research/README.md#stage-research-history) · [Longitudinal research index](maintenance/frontier-research/LONGITUDINAL_INDEX.md)
+- **Maintenance and history:** [Maintenance](docs/03-maintenance-and-audit/MAINTENANCE_CADENCE.md) · [Document Status](docs/03-maintenance-and-audit/DOCUMENT_STATUS.md) · [Historical audit index](historical-audits/INDEX.md) · [August Stage Close](docs/03-maintenance-and-audit/history/STAGE_2026_08_MAINTENANCE.md) · [Frontier Alignment](docs/03-maintenance-and-audit/history/FRONTIER_ALIGNMENT.md)
 
 ## Positioning
 

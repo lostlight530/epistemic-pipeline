@@ -10,12 +10,12 @@
 
 | English chapter / 原章节 | 中文对应定位 / Chinese meaning |
 | --- | --- |
-| Machine and capability surfaces | 该合同的实际规则、证据和失败范围 |
-| Active contracts | 该合同的实际规则、证据和失败范围 |
-| Cross-repository role | 该合同的实际规则、证据和失败范围 |
-| Operator and contributor surfaces | 该合同的实际规则、证据和失败范围 |
-| Scholarly metadata | 该合同的实际规则、证据和失败范围 |
-| Reading path | 该合同的实际规则、证据和失败范围 |
+| Machine and capability surfaces | 机器可读合同与能力入口 |
+| Active contracts | 当前生效的专业合同 |
+| Cross-repository role | 跨仓协作职责 |
+| Operator and contributor surfaces | 使用者与贡献者入口 |
+| Scholarly metadata | 科研软件引用与身份元数据 |
+| Reading path | 推荐阅读路径 |
 
 **保存不确定性 / Preserve unknowns:** 原始冲突、缺失来源、非概率 score 与失败注入观察保持各自身份，本节不新增科学或外部效果验证 / Historical and local evidence states are not silently promoted
 
