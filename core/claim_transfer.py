@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import sys
 import tempfile
@@ -28,9 +29,24 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _reject_nonfinite_constant(token: str) -> Any:
+    raise ValueError(f"claim audit JSON contains non-finite constant {token}")
+
+
+def _finite_json_float(token: str) -> float:
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError(f"claim audit JSON number exceeds finite float range: {token}")
+    return value
+
+
 def _load_json(path: str | Path) -> tuple[dict, str]:
     raw = Path(path).read_bytes()
-    data = json.loads(raw.decode("utf-8"))
+    data = json.loads(
+        raw.decode("utf-8"),
+        parse_constant=_reject_nonfinite_constant,
+        parse_float=_finite_json_float,
+    )
     if not isinstance(data, dict):
         raise ValueError("claim audit must be a JSON object")
     source_profile = data.get("profile")
@@ -257,7 +273,7 @@ def write_claim_transfer(record: dict, output: str | Path) -> Path:
             delete=False,
         ) as handle:
             staged = Path(handle.name)
-            json.dump(record, handle, ensure_ascii=False, indent=2)
+            json.dump(record, handle, ensure_ascii=False, indent=2, allow_nan=False)
             handle.write("\n")
         os.replace(staged, path)
     finally:
