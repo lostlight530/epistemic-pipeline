@@ -22,19 +22,19 @@
 | English chapter / 原章节 | 中文对应定位 / Chinese meaning |
 | --- | --- |
 | Purpose | 目标 |
-| Stable profile | 该合同的实际规则、证据和失败范围 |
+| Stable profile | 稳定的传递 Profile 标识 |
 | Source-profile and selection semantics | 源 Profile 与选择语义 |
-| Claim identity ambiguity preservation | 该合同的实际规则、证据和失败范围 |
+| Claim identity ambiguity preservation | 保留 Claim 身份歧义 |
 | Transfer constraints | 传递约束 |
-| Assertion basis | 该合同的实际规则、证据和失败范围 |
-| Transfer coverage | 该合同的实际规则、证据和失败范围 |
-| CLI | 该合同的实际规则、证据和失败范围 |
-| Relationship to other evidence objects | 该合同的实际规则、证据和失败范围 |
-| Downstream role | 该合同的实际规则、证据和失败范围 |
-| Research calibration | 该合同的实际规则、证据和失败范围 |
-| Maintenance / document status | 该合同的实际规则、证据和失败范围 |
-| Hard boundaries | 该合同的实际规则、证据和失败范围 |
-| Transfer-preservation contract: ambiguity survives selection | 该合同的实际规则、证据和失败范围 |
+| Assertion basis | 交接记录的断言依据 |
+| Transfer coverage | 交接覆盖与记录分母 |
+| CLI | 命令行调用方式 |
+| Relationship to other evidence objects | 与其他证据对象的关系 |
+| Downstream role | 下游接收方职责 |
+| Research calibration | 科研依据与审计校准 |
+| Maintenance / document status | 维护及文档状态 |
+| Hard boundaries | 传递的非继承边界 |
+| Transfer-preservation contract: ambiguity survives selection | 传递保全：选择后仍保留身份歧义 |
 
 **保存不确定性 / Preserve unknowns:** 原始冲突、缺失来源、非概率 score 与失败注入观察保持各自身份，本节不新增科学或外部效果验证 / Historical and local evidence states are not silently promoted
 

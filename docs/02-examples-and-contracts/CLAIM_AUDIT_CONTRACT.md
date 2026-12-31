@@ -24,17 +24,17 @@
 | Why a separate claim audit exists | 独立 Claim 审计的动机 |
 | It is not a truth graph | 并非真值图 |
 | Claim record fields | Claim 记录字段 |
-| Claim identity / origin ambiguity | 该合同的实际规则、证据和失败范围 |
+| Claim identity / origin ambiguity | Claim 身份与来源歧义 |
 | Audit states | 审核状态 |
-| Assertion / observation basis | 该合同的实际规则、证据和失败范围 |
-| Structural observations and conflicts | 该合同的实际规则、证据和失败范围 |
-| Heuristic scores | 该合同的实际规则、证据和失败范围 |
-| Dimensional audit coverage | 该合同的实际规则、证据和失败范围 |
-| Process context | 该合同的实际规则、证据和失败范围 |
-| Relationship to Claim Transfer and Evidence Envelope | 该合同的实际规则、证据和失败范围 |
-| Privacy and payload minimization | 该合同的实际规则、证据和失败范围 |
-| Research calibration | 该合同的实际规则、证据和失败范围 |
-| Maintenance / document status | 该合同的实际规则、证据和失败范围 |
+| Assertion / observation basis | 断言依据与观察依据 |
+| Structural observations and conflicts | 结构性观察与冲突记录 |
+| Heuristic scores | 启发式分数的观测与语义 |
+| Dimensional audit coverage | 分维度审计覆盖 |
+| Process context | 执行过程与披露上下文 |
+| Relationship to Claim Transfer and Evidence Envelope | 与 Claim 交接及证据封套的关系 |
+| Privacy and payload minimization | 隐私与载荷最小化 |
+| Research calibration | 科研依据与审计校准 |
+| Maintenance / document status | 维护及文档状态 |
 
 **保存不确定性 / Preserve unknowns:** 原始冲突、缺失来源、非概率 score 与失败注入观察保持各自身份，本节不新增科学或外部效果验证 / Historical and local evidence states are not silently promoted
 
