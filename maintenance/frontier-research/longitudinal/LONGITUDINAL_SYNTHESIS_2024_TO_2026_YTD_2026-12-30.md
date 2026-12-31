@@ -136,3 +136,17 @@ The retained 2024 measurement, 2025 trajectory research and 2026 release-source 
 - Complete and review Stage L through its true source boundary before a natural-year cross-year final
 - Seek independent runnable comparisons of evidence transfer across the three non-inheritance conditions under separate authorizations
 - Carry correction lineage and negative evidence into any future synthesis without revising the earlier observation timestamps
+
+## December 31 engineering readback / 本仓工程承接
+
+This dated extension reads current main at [`fe3dbc595f8d12db395e43ca4188b0ffb9c7bbb6`](https://github.com/lostlight530/epistemic-pipeline/tree/fe3dbc595f8d12db395e43ca4188b0ffb9c7bbb6). It adds a repository-specific application of the cross-year interpretation; the December 27 external source cutoff and December 30 synthesis remain unchanged.
+
+| Research question inherited from earlier Stages | Concrete current representation and interpretive limit |
+| --- | --- |
+| A–D: which instrument and version generated the result? | [`run_bundle._load_graph_snapshot`](https://github.com/lostlight530/epistemic-pipeline/blob/fe3dbc595f8d12db395e43ca4188b0ffb9c7bbb6/core/run_bundle.py) reads graph bytes and passes the captured digest into provenance and the evidence envelope. This identifies an input and its parsed form; a graph hash is not the identity of an evaluator or proof of its scientific correctness. |
+| E–H: how does the process affect a receiving interpretation? | [`build_run_provenance`](https://github.com/lostlight530/epistemic-pipeline/blob/fe3dbc595f8d12db395e43ca4188b0ffb9c7bbb6/core/provenance.py) links activities, output identities and declared dependencies; [`build_evidence_envelope`](https://github.com/lostlight530/epistemic-pipeline/blob/fe3dbc595f8d12db395e43ca4188b0ffb9c7bbb6/core/evidence_envelope.py) records upstream local-byte references or opaque locators, run state and claim index. The receiver can inspect the names and scopes rather than assume all dependency or external effects occurred. |
+| I–L: which claim is being transferred, with which evidence? | [`build_claim_transfer`](https://github.com/lostlight530/epistemic-pipeline/blob/fe3dbc595f8d12db395e43ca4188b0ffb9c7bbb6/core/claim_transfer.py) preserves per-record identities, references, observations, conflicts and ambiguity. Its byte capture change [#376](https://github.com/lostlight530/epistemic-pipeline/pull/376) separates the evidence actually parsed from a mutable locator. A transfer has its own scope and does not grant a receiver new execution authority. |
+
+A useful applied reading is to follow one local artifact reference through graph execution, provenance, claim audit and a selected claim transfer in the [evidence-bearing CLI example](../../../README.md#evidence-bearing-cli). The chain makes the research question operational: when the supporting object changes, a receiver can distinguish the currently retained source from the previous object. The pre-2026 research windows remain retrospective; the repository's own engineering dates and the bridge between the two histories are in the [A–L research guide](../README.md#how-the-evidence-question-evolved--证据问题如何演进).
+
+此处从本仓当前源码反向理解历史研究问题：图来源字节与图结构的身份、执行活动和输出关系、上游制品引用及 claim 的身份/冲突，可以分别记录并交给下一环节复核；外部研究时期的评价分数、执行基准与协议版本依然是不同来源对象。研究依旧截至已纳入的外部版本，12月31日只补自身工程承接
