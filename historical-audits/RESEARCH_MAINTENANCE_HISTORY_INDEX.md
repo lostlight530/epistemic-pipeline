@@ -127,3 +127,7 @@ The source review cutoff is `2026-12-30T16:22:48Z`, and the A2 relation cutoff i
 
 - [January 1 A1 month-start source carryover](../maintenance/frontier-research/annotations/2027-01-01_A1_MONTH_START_SOURCE_CONTENT.md) · [January 1 A2 relationship review](../maintenance/frontier-research/annotations/2027-01-01_A2_MONTH_RELATIONS.md) — distinct original records, empty January A1 primary window, separately identified December carryover / 原始任务分别留存，一月主窗口为空，十二月承接证据单独列示
 - [Current frontier research entry](../maintenance/frontier-research/README.md) — navigation only; no new annual, monthly or Stage closure / 目录导航不构成新周期或阶段结算
+
+## 2027-01-01 calendar-window research reconciliation
+
+[Stage L post-window partial synthesis](../maintenance/frontier-research/stage-l-2026-q4/STAGE_SYNTHESIS.md) and [2026 bounded annual assessment](../maintenance/frontier-research/longitudinal/LONGITUDINAL_SYNTHESIS_2026_2027-01-01.md) are the current retrospective research routes. The preceding December rows retain the actual original observation cutoff and task identities.
