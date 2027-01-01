@@ -224,3 +224,7 @@ They do not establish R3 without a separate rerun and declared comparison criter
 These commands are local operational examples only
 
 The repository does not require GitHub Actions, CodeQL, CI, or merge gates as part of its research architecture
+
+## Example lifecycle
+
+This folder owns current inspectable usage examples and synthetic fixtures. Update an example when a supported input/output or documented invocation changes, and verify it with the applicable test or actual local run. A generated output or user-provided data is separate from the checked-in example and its presence is not a successful execution receipt.

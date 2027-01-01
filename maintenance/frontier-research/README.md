@@ -252,3 +252,7 @@ Corrections record an actual factual, method or object-identity reconciliation; 
 
 - [2026-10-28_A1_A2_GIT_TREE_OBJECT_ID_ERRATUM.md](corrections/2026-10-28_A1_A2_GIT_TREE_OBJECT_ID_ERRATUM.md)
 - [RECONCILIATION_2026-10-19_STAGE_I_TO_L.md](corrections/RECONCILIATION_2026-10-19_STAGE_I_TO_L.md)
+
+## Directory entry points
+
+[Independent annotations](annotations/README.md) · [additional source candidates](annotations/expansion/README.md) · [corrections](corrections/README.md) · [longitudinal synthesis](longitudinal/README.md). Each Stage directory has its own landing page explaining its subject, Parts and original review state. [Operational maintenance](../README.md) remains separate.
