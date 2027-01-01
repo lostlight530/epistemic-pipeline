@@ -2,24 +2,30 @@ name: Tool CLI Agent smoke (optional)
 on:
   pull_request:
     paths:
+      # Active execution, contract and fixture paths trigger verification;
+      # historical records do not become scheduled or required checks.
       - README.md
       - docs/01-source-and-explanation/README.md
       - docs/01-source-and-explanation/diamond-dependencies.svg
-      - graphs/diamond.yaml
-      - tests/test_all.py
       - agent_tools.py
       - tool_cli.py
-      - tests/test_tool_cli.py
       - agent_plan.py
-      - tests/test_agent_plan.py
       - requirements-python313.txt
       - scripts/check_python_environment.py
-      - tests/test_cross_repo_contract.py
       - codemeta.json
       - Makefile
       - docs/02-examples-and-contracts/INTEROPERABILITY_VERIFICATION.md
-      - tests/test_runtime_failure_injection.py
       - .github/workflows/tool-cli-agent-smoke.yml
+      - CITATION.cff
+      - MANIFEST.yaml
+      - maintenance/cadence.yaml
+      - 'core/**'
+      - 'graphs/**'
+      - 'roles/**'
+      - 'states/**'
+      - 'validators/**'
+      - 'examples/**'
+      - 'tests/**'
   workflow_dispatch:
 
 permissions:
