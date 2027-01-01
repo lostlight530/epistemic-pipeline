@@ -379,6 +379,64 @@ def test_experimental_boundaries_are_explicit():
     assert "not_probability" in aggregator.summary()["score_semantics"]
     print("  [OK] Experimental compatibility names expose bounded concrete semantics")
 
+def test_homepage_diamond_svg_matches_graph_source():
+    """Verify this static projection, not scheduler execution or scientific validity."""
+    import re
+    import xml.etree.ElementTree as ET
+
+    root = Path(__file__).resolve().parents[1]
+    source = yaml.safe_load((root / "graphs/diamond.yaml").read_text(encoding="utf-8"))
+    relative = "docs/01-source-and-explanation/diamond-dependencies.svg"
+    image = root / relative
+    svg = ET.parse(image).getroot()
+    ns = {"s": "http://www.w3.org/2000/svg"}
+    assert svg.get("role") == "img"
+    assert svg.findtext("s:title", namespaces=ns)
+    assert svg.findtext("s:desc", namespaces=ns)
+    texts = svg.findall("s:text", ns)
+    rects = [
+        tuple(float(rect.get(key)) for key in ("x", "y", "width", "height"))
+        for rect in svg.findall("s:rect", ns)
+    ]
+    # Find the smallest node rectangle containing each visible identifier.
+    boxes = {}
+    for node in source["nodes"]:
+        labels = [text for text in texts if text.text == node["id"]]
+        if node["id"] == node["stage"]:
+            # Some labels repeat as stage captions; the title is the upper line.
+            labels.sort(key=lambda text: float(text.get("y")))
+            labels = labels[:1]
+        assert len(labels) == 1, node["id"]
+        label = labels[0]
+        x, y = float(label.get("x")), float(label.get("y"))
+        containing = [r for r in rects if r[0] <= x <= r[0] + r[2]
+                      and r[1] <= y <= r[1] + r[3]]
+        boxes[node["id"]] = min(containing, key=lambda r: r[2] * r[3])
+    assert len(set(boxes.values())) == len(source["nodes"])
+    arrows = [path for path in svg.findall("s:path", ns) if path.get("marker-end") == "url(#arrow)"]
+    observed = []
+    for arrow in arrows:
+        coords = re.fullmatch(r"M([0-9.]+) ([0-9.]+) L([0-9.]+) ([0-9.]+)", arrow.get("d"))
+        assert coords, arrow.get("d")
+        sx, sy, tx, ty = map(float, coords.groups())
+        sources = [node for node, (x, y, w, h) in boxes.items()
+                   if abs(sx - (x + w)) <= 3 and y <= sy <= y + h]
+        targets = [node for node, (x, y, w, h) in boxes.items()
+                   if abs(tx - x) <= 3 and y <= ty <= y + h]
+        assert len(sources) == len(targets) == 1, (sources, targets)
+        observed.append((sources[0], targets[0]))
+    expected = [(dependency, node["id"]) for node in source["nodes"]
+                for dependency in node["dependencies"]]
+    assert sorted(observed) == sorted(expected)
+    assert f"Configured parallelism: {source['execution']['expected_max_parallelism']}" in [text.text for text in texts]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    assert f"]({relative})" in readme
+    assert "](graphs/diamond.yaml)" in readme
+    assert "discover -> analyze -> verify -> synthesize -> archive" in readme
+    assert f"]({image.name})" in (image.parent / "README.md").read_text(encoding="utf-8")
+    print("  [OK] static homepage diamond nodes and directed edges match the configured graph")
+
+
 
 def main():
     tests = [value for name, value in globals().items() if name.startswith("test_")]

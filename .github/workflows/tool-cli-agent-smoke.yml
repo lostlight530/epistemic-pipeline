@@ -2,6 +2,11 @@ name: Tool CLI Agent smoke (optional)
 on:
   pull_request:
     paths:
+      - README.md
+      - docs/01-source-and-explanation/README.md
+      - docs/01-source-and-explanation/diamond-dependencies.svg
+      - graphs/diamond.yaml
+      - tests/test_all.py
       - agent_tools.py
       - tool_cli.py
       - tests/test_tool_cli.py
