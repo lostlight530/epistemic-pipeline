@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="455" viewBox="0 0 1040 455" role="img" aria-labelledby="title description">
+<title id="title">Diamond graph — configured dependencies</title><desc id="description">Actual graph definition: discover to analyze; analyze to three verification groups in parallel; all three verification groups feed synthesize, then archive. Configured maximum parallelism three; diagram is not a runtime execution trace.</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#637e76"/></marker></defs>
+<rect x="1" y="1" width="1038" height="453" rx="22" fill="#f8f6ef" stroke="#c9d1c6"/>
+<text x="34" y="41" fill="#1d6860" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="start">EPISTEMIC PIPELINE  /  GRAPH &amp; CLAIM EVIDENCE</text>
+<text x="34" y="75" fill="#142e32" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start">Diamond-shaped dependency graph</text>
+<text x="34" y="101" fill="#46615d" font-family="sans-serif" font-size="15" font-weight="400" text-anchor="start">Source: graphs/diamond.yaml  ·  Declared graph topology, not a completed run</text>
+<rect x="400" y="125" width="222" height="268" rx="12" fill="#edf0e9" stroke="#c4d2c5" stroke-width="1.5"/>
+<text x="511" y="387" fill="#1d6860" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">Configured parallelism: 3</text>
+<path d="M183 256 L211 256" fill="none" stroke="#637e76" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M362 256 L421 171" fill="none" stroke="#637e76" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M362 256 L421 256" fill="none" stroke="#637e76" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M362 256 L421 341" fill="none" stroke="#637e76" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M598 171 L670 239" fill="none" stroke="#637e76" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M598 256 L670 256" fill="none" stroke="#637e76" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M598 341 L670 273" fill="none" stroke="#637e76" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M821 256 L852 256" fill="none" stroke="#637e76" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="34" y="226" width="150" height="60" rx="8" fill="#12332f" stroke="#1d6860" stroke-width="1.5"/>
+<text x="109.0" y="251" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">discover</text>
+<text x="109.0" y="270" fill="#c1dfd3" font-family="sans-serif" font-size="12" font-weight="500" text-anchor="middle">discover</text>
+<rect x="213" y="226" width="150" height="60" rx="8" fill="#e6f1eb" stroke="#1d6860" stroke-width="1.5"/>
+<text x="288.0" y="251" fill="#142e32" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">analyze</text>
+<text x="288.0" y="270" fill="#46615d" font-family="sans-serif" font-size="12" font-weight="500" text-anchor="middle">analyze</text>
+<rect x="423" y="141" width="176" height="60" rx="8" fill="#e6f1eb" stroke="#1d6860" stroke-width="1.5"/>
+<text x="511.0" y="166" fill="#142e32" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">verify_group_1</text>
+<text x="511.0" y="185" fill="#46615d" font-family="sans-serif" font-size="12" font-weight="500" text-anchor="middle">verify</text>
+<rect x="423" y="226" width="176" height="60" rx="8" fill="#e6f1eb" stroke="#1d6860" stroke-width="1.5"/>
+<text x="511.0" y="251" fill="#142e32" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">verify_group_2</text>
+<text x="511.0" y="270" fill="#46615d" font-family="sans-serif" font-size="12" font-weight="500" text-anchor="middle">verify</text>
+<rect x="423" y="311" width="176" height="60" rx="8" fill="#e6f1eb" stroke="#1d6860" stroke-width="1.5"/>
+<text x="511.0" y="336" fill="#142e32" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">verify_group_3</text>
+<text x="511.0" y="355" fill="#46615d" font-family="sans-serif" font-size="12" font-weight="500" text-anchor="middle">verify</text>
+<rect x="672" y="226" width="150" height="60" rx="8" fill="#e6f1eb" stroke="#1d6860" stroke-width="1.5"/>
+<text x="747.0" y="251" fill="#142e32" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">synthesize</text>
+<text x="747.0" y="270" fill="#46615d" font-family="sans-serif" font-size="12" font-weight="500" text-anchor="middle">synthesize</text>
+<rect x="854" y="226" width="150" height="60" rx="8" fill="#12332f" stroke="#1d6860" stroke-width="1.5"/>
+<text x="929.0" y="251" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">archive</text>
+<text x="929.0" y="270" fill="#c1dfd3" font-family="sans-serif" font-size="12" font-weight="500" text-anchor="middle">archive</text>
+<text x="34" y="423" fill="#46615d" font-family="sans-serif" font-size="13" font-weight="400" text-anchor="start">Failure boundary: collect completed sibling results, stop downstream execution on group failure, persist checkpoint evidence.</text>
+</svg>

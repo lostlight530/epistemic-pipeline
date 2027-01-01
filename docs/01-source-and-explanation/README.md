@@ -45,6 +45,8 @@ The maintenance scanner remains implementation source even when it supports clas
 
 Implementation and revision-matched execution evidence own actual behavior. README and Architecture explain that behavior; they do not override it.
 
+- [Homepage illustration](diamond-dependencies.svg) — an explanatory projection of the declared diamond example in graphs/diamond.yaml; the owning source and text below remain the technical references
+
 ## Core epistemic boundaries
 
 Use the repository with these separations intact:

@@ -19,6 +19,16 @@ Epistemic Pipeline treats research execution as an inspectable state-transition 
 discover -> analyze -> verify -> synthesize -> archive
 ```
 
+**Example graph / 实际配置图**
+
+![Declared diamond DAG: discover → analyze → verify_group_1, verify_group_2, verify_group_3 → synthesize → archive; configured parallelism three](docs/01-source-and-explanation/diamond-dependencies.svg)
+
+[Diamond graph source](graphs/diamond.yaml) · [Dependency validation](core/dependency_graph.py) · [Execution engine](core/engine.py) · [Claim transfer example](examples/claim_transfer.md)
+
+The graph declares three verification nodes at the same dependency level before synthesis and archive. A group failure stops downstream execution while retaining completed sibling results and checkpoint evidence. This is the configured example, not a receipt or scientific verdict
+
+本图直接对应真实 [diamond graph 配置](graphs/diamond.yaml)：discover → analyze → 三个 verify 节点按依赖层并发 → synthesize → archive，配置最大并行度 3；组内失败停止下游执行，保留已完成兄弟节点结果与 checkpoint 证据，不代表本图执行过或科学主张成立
+
 Canonical evidence path
 
 ```text
