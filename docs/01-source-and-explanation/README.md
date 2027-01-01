@@ -67,3 +67,7 @@ The documents under [`../02-examples-and-contracts/`](../02-examples-and-contrac
 A contract may constrain meaning; it does not prove that an external claim is correct or that a run occurred.
 
 Current document taxonomy is routed from [`../README.md`](../README.md). Maintenance/audit material belongs to class 03 and remains separate from the repository's primary claim/evidence architecture.
+
+## Directory-local implementation entry points
+
+[core](../../core/README.md) · [graphs](../../graphs/README.md) · [roles](../../roles/README.md) · [states](../../states/README.md) · [validators](../../validators/README.md) · [tests](../../tests/README.md) · [environment script](../../scripts/README.md). These local landing documents explain role and change triggers, not new runtime capability.
