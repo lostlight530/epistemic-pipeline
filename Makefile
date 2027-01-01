@@ -1,4 +1,4 @@
-.PHONY: test-interoperability test-failure-injection test-render-integration test-observable-offline help clean test test-core test-provenance test-tools
+.PHONY: test-interoperability test-failure-injection help clean test test-core test-provenance test-tools
 
 help:
 	@echo "Optional local maintenance commands"
@@ -9,7 +9,7 @@ clean:
 	rm -rf __pycache__ .pytest_cache output/ traces/ checkpoints/ provenance/ evidence/
 	@echo "Cleaned caches and generated research artifacts"
 
-test: test-core test-provenance test-tools test-interoperability test-failure-injection test-maintenance-scope
+test: test-core test-provenance test-tools test-interoperability test-failure-injection test-maintenance-scope test-negative-control
 
 test-core:
 	python3 tests/test_all.py
@@ -29,3 +29,7 @@ test-failure-injection:
 .PHONY: test-maintenance-scope
 test-maintenance-scope:
 	python3 -m unittest tests.test_maintenance_scan_scope -v
+
+.PHONY: test-negative-control
+test-negative-control:
+	python3 -m unittest tests.test_negative_control_evidence -v

@@ -378,3 +378,7 @@ Observation: 2026-12-31T06:37:43Z UTC (14:37:43 Asia/Shanghai), inspected main [
 - W53 extends across year-end, and the December/2026 natural window does not elapse until 2027-01-01T00:00:00+08:00; no final closure before the actual end, and no historical Daily/Weekly/Monthly execution inferred from a date label. Original predecessor records remain intact.
 
 中文：本次按实际本地扫描与固定 Git 证据完成 12 月 31 日收尾前维护和现行日历快照对账，保留独立 A1/A2、D 系列、原生三种维护及 Stage 研究的不同证据身份；W53、12 月、2026 年和 Stage L 尚不作最终结算，不改变源代码、科研来源、发行记录和历史截止时间
+
+## 2027-01-01 calendar-state readback
+
+The local read-only weekly structural scanner was run with caller date 2027-01-01 in the isolated checkout (Python 3.12.16). It returned month-to-date for the January calendar and closed for the distinct configured August 2026 stage, 0 errors / 0 warnings / 3 informational findings, 27 configured baseline hashes and four retained history entries. These establish scanner semantics, not completion of January, an ISO week or a research experiment. The prior Dec31 state is retained above at its observation cutoff. [Stage L post-window documentary review](../../maintenance/frontier-research/stage-l-2026-q4/RESEARCH_REVIEW.md#2027-01-01-post-window-documentary-review) is a separate research record.

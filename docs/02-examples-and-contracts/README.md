@@ -121,3 +121,7 @@ For a new claim/evidence integration:
 5. retain revision-matched execution evidence when reporting that validation or transfer actually ran.
 
 Architecture and implementation explanation live under [`../01-source-and-explanation/`](../01-source-and-explanation/). Maintenance/audit material in class 03 is operational/historical context, not claim truth.
+
+## Generated artifacts and retained examples
+
+Keep checked-in examples/configuration distinct from transient output. Generated local files are ignored or cleaned by the existing repository tooling; preserve a deliberately curated evidence artifact separately before cleanup and review its identity and provenance. An ignored local result is not a retained Git or independent execution receipt.

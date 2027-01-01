@@ -77,3 +77,13 @@ Readback 2026-12-29 UTC / December 30 Shanghai; original selected-release cutoff
 Subsequent independent-agent documentary recheck resolved all eight listed blob IDs and the six ancestry results. It also read [`tests/models/test_openai_responses.py`](https://github.com/openai/openai-agents-python/blob/853434bcd78ca542363ead8504d20cd56a49d011/tests/models/test_openai_responses.py#L3015-L3056), blob `eb34a66ac833dd78c5490a710b87101d46ccbde6`, which is the cancelled-response mocked test at the tagged revision. This is a ninth inspected file, not a new object or execution.
 
 These exact source reads support the [L2 predicate comparison](L2_DECEMBER_AUTHORITY_EFFECT_AND_RETAINED_STATE.md); source test assertions and demonstration code are not execution receipts. The original October and December records remain historical observations with their own access times.
+
+## 2027-01-01 end-window source reconciliation
+
+The historical selected-source acquisition ended at `2026-12-27T03:01:25.529Z`. On 2027-01-01 Asia/Shanghai, after the calendar window closed, the connected GitHub read interface queried each named project's `GET /repos/{owner}/{repo}/releases?per_page=30&page=1` and each selected `/releases/tags/{tag}` record. The successor interval is strictly after that acquisition cutoff and before `2026-12-31T16:00:00Z` (2027-01-01 00:00 Asia/Shanghai, end exclusive). Each page returned 30 records and reached earlier than the cutoff; the selected stable, non-draft tag bodies were returned. No later stable release in a checked stream is not evidence of no commits, private/unlisted work or ecosystem activity. This is a bounded known-source publication check, not a comprehensive survey. The original source cutoffs are not overwritten.
+
+| Known stream | Returned | Oldest publication UTC | Newest publication UTC | New eligible stable records |
+| --- | ---: | --- | --- | ---: |
+| [openai/openai-agents-python releases](https://github.com/openai/openai-agents-python/releases) | 30 | 2026-08-04T07:17:48Z | 2026-12-24T08:30:07Z | 0 |
+
+Exact release-by-tag metadata and nonempty release bodies were reread for 5/5 admitted version records, with stable/non-draft status. The 1 original October records and 4 December records remain identifiable; November monthly objects remain contextual, not newly admitted. No additional stable selected tag occurred in the named streams during the checked interval; existing register identities and counts remain unchanged.

@@ -72,3 +72,7 @@ Use the frozen [2024 synthesis](../longitudinal/LONGITUDINAL_SYNTHESIS_2024.md),
 跨期研究主线仍是从证据获取、过程可追溯走向控制状态和实际效果的可复核性；这不是简单的版本列表，也不宣称SDK所有功能或运行方式都已被部署验证本轮依据官方发行和固定组成源码检查意见形成限定发现，未执行客户端、服务、工具调用、模拟预订、模型调用、存储压缩或独立验收，也不推断未知提供方行为十二月与第四季度仍保持开放
 
 实际可复验的下一步是预先保存输入样本、角色、初始与续跑的检查口径，再分别构造已批准但响应丢失、服务读状态未知、滚动历史发生淘汰和重复尾项尚未确认等条件，观察是否误发第二次外部动作或以已丢失历史开展压缩每个负面场景的实际执行须由未来明确的授权和运行证据支持，本次只记录源码可推出的判据及适用限制，不将准备好的实验宣称已完成
+
+## 2027-01-01 calendar-window reconciliation
+
+December 2026 has ended in Asia/Shanghai. The [source-register successor](SOURCE_OBJECT_REGISTER.md#2027-01-01-end-window-source-reconciliation) records the actual post-close known-stream check; 4 December release objects are retained in the bounded selection. The previous month-to-date record remains unchanged at its recorded cutoff. See [Stage synthesis](STAGE_SYNTHESIS.md) for cross-Part interpretation and [review](RESEARCH_REVIEW.md#2027-01-01-post-window-documentary-review) for limits. This is not a final native monthly execution receipt.

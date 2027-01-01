@@ -32,3 +32,9 @@ current implementation / machine contracts / active subject contracts
 The Jules correction record remains valuable evidence for interpreting earlier agent/PR narratives. Its older authority-order wording is historical and does not override the current subject-scoped authority in `../DOCUMENT_STATUS.md`.
 
 Physical relocation is complete for these transition files. The move changed path placement only; historical bodies and their point-in-time claims were not rewritten.
+
+## Dated commemorative and superseded records
+
+- [ChatGPT anniversary](../../../CHATGPT_4TH_ANNIVERSARY.md) — one-time repository reflection, not current scientific/runtime authority
+- [CS disciplinary commemoration](../../01-source-and-explanation/CS_COMMEMORATION_2026-10-28_EPISTEMIC_WORKFLOW.md) — dated independent static study, not an execution receipt
+- [2026-08-05-scientific-closure-design.md](superpowers/specs/2026-08-05-scientific-closure-design.md) — superseded historical design or plan, not for re-execution

@@ -7228,3 +7228,7 @@ This is a **later dated registry observation**; all earlier A2 `STAGE_I_NOT_EVID
 ## 2026-12-30 cross-year YTD continuation / 跨年迄今研究准备
 
 [2024→2026 YTD continuation](longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-12-30.md) is a source-bounded comparison of evidence non-inheritance across completed A–K and partial L, using the original December 27 selected-source cutoff. The October 19 cross-year bridge, 2024 and 2025 annual works and all historical Stage records remain unchanged. This route is not a research conclusion, natural-year final, Stage L synthesis/handoff or periodic maintenance event.
+
+## 2027-01-01 post-calendar documentary state
+
+[Stage L synthesis](stage-l-2026-q4/STAGE_SYNTHESIS.md) · [review](stage-l-2026-q4/RESEARCH_REVIEW.md#2027-01-01-post-window-documentary-review) · [2026 assessment](longitudinal/LONGITUDINAL_SYNTHESIS_2026_2027-01-01.md). Calendar closed; documentary partial. Original A1/A2 cutoffs and earlier index assertions remain recoverable. No new Stage M or execution credit.
